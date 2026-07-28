@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
-  <title>CNA Guide • Bowel Evacuation (Digital Removal)</title>
+  <title>CNA Complete Guide • Urinary Catheterization & Specimen Collection</title>
   <style>
     * {
       margin: 0;
@@ -11,7 +11,7 @@
       box-sizing: border-box;
     }
     body {
-      background: #f4f7f2;
+      background: #f0f4f8;
       font-family: 'Segoe UI', Roboto, 'Helvetica Neue', system-ui, sans-serif;
       display: flex;
       flex-direction: column;
@@ -19,43 +19,108 @@
       justify-content: flex-start;
       padding: 2rem 1.5rem;
       line-height: 1.5;
-      color: #1e2e1c;
+      color: #1a2a33;
     }
     .guide-container {
-      max-width: 1000px;
+      max-width: 1100px;
       width: 100%;
       background: #ffffff;
       border-radius: 2.5rem;
-      box-shadow: 0 20px 35px rgba(40, 55, 30, 0.15);
-      padding: 2rem 2.2rem;
-      border: 1px solid #d9e6d3;
-      transition: all 0.2s ease;
+      box-shadow: 0 20px 35px rgba(20, 40, 50, 0.12);
+      padding: 2rem 2.3rem;
+      border: 1px solid #dce7f0;
+    }
+    .audio-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.8rem;
+      margin-bottom: 1.4rem;
+      background: #ecf3fa;
+      padding: 0.8rem 1.5rem;
+      border-radius: 3rem;
+      flex-wrap: wrap;
+    }
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .audio-btn {
+      background: #1b4b6c;
+      color: white;
+      border: none;
+      padding: 0.7rem 1.8rem;
+      border-radius: 2.5rem;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: 0.2s;
+      box-shadow: 0 4px 10px rgba(27,75,108,0.3);
+    }
+    .audio-btn:hover {
+      background: #123a52;
+    }
+    .audio-btn.stop {
+      background: #b14545;
+      box-shadow: 0 4px 10px rgba(177,69,69,0.3);
+    }
+    .audio-btn.pause {
+      background: #b68b40;
+      box-shadow: 0 4px 10px rgba(182,139,64,0.3);
+    }
+    .speed-control {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: white;
+      padding: 0.3rem 0.8rem;
+      border-radius: 2rem;
+      border: 1px solid #c0d4e8;
+    }
+    .speed-control label {
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #1b4b6c;
+    }
+    .speed-control select {
+      border: 1px solid #b8cee4;
+      border-radius: 1rem;
+      padding: 0.2rem 0.5rem;
+      font-weight: 600;
+      color: #1b4b6c;
+      background: #f5f9fd;
     }
     h1 {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
-      font-size: 2.1rem;
+      gap: 0.6rem;
+      font-size: 2.2rem;
       font-weight: 700;
-      color: #2d4b1e;
-      margin-bottom: 0.5rem;
+      color: #1b4b6c;
+      margin-bottom: 0.4rem;
       letter-spacing: -0.3px;
-      border-bottom: 3px dashed #b6cfaa;
+      border-bottom: 3px dashed #b8d1e6;
       padding-bottom: 0.8rem;
+      flex-wrap: wrap;
     }
     h1 span {
-      background: #e8f3e0;
-      padding: 0.2rem 0.8rem;
+      background: #e3f0fa;
+      padding: 0.2rem 0.9rem;
       border-radius: 3rem;
       font-size: 1.1rem;
       font-weight: 600;
-      color: #2e4a1c;
-      margin-left: 0.5rem;
+      color: #1a4b66;
+      margin-left: 0.3rem;
     }
     .subtitle {
-      color: #4a5b3a;
+      color: #3a5568;
       font-weight: 500;
-      margin-bottom: 2rem;
+      margin-bottom: 1.8rem;
       font-size: 1.1rem;
       display: flex;
       align-items: center;
@@ -63,39 +128,40 @@
     }
     .card-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 1.5rem;
-      margin: 1.8rem 0 2.2rem;
+      margin: 1.5rem 0 2rem;
     }
     .card {
-      background: #fafdf8;
+      background: #f9fcff;
       border-radius: 1.8rem;
       padding: 1.5rem 1.4rem;
-      box-shadow: 0 8px 18px rgba(0,0,0,0.05);
-      border: 1px solid #e2eed9;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.04);
+      border: 1px solid #d9e8f5;
       transition: transform 0.15s;
     }
     .card:hover {
       transform: translateY(-3px);
-      border-color: #b1cf9a;
+      border-color: #9fc4e0;
       background: #ffffff;
     }
     .card h2 {
-      font-size: 1.5rem;
+      font-size: 1.4rem;
       font-weight: 650;
       margin-bottom: 1.2rem;
       display: flex;
       align-items: center;
       gap: 0.4rem;
-      color: #2f4d1a;
-      border-left: 6px solid #7da064;
+      color: #1b4b6c;
+      border-left: 6px solid #508bb0;
       padding-left: 0.9rem;
     }
-    .indications h2 { border-left-color: #3b7a3b; }
+    .indications h2 { border-left-color: #3b7a6b; }
     .contraindications h2 { border-left-color: #b14e4e; }
     .procedure h2 { border-left-color: #4f6f8f; }
     .communication h2 { border-left-color: #b38b5b; }
-    .video-card h2 { border-left-color: #b23b3b; }
+    .video-card h2 { border-left-color: #b23b4b; }
+    .charting h2 { border-left-color: #b68b40; }
 
     ul {
       list-style-type: none;
@@ -106,7 +172,7 @@
       padding-left: 1.6rem;
       position: relative;
       font-weight: 500;
-      color: #2a3820;
+      color: #1e3a4b;
     }
     li::before {
       content: "●";
@@ -114,7 +180,7 @@
       left: 0;
       font-weight: bold;
       font-size: 1.2rem;
-      color: #5c8143;
+      color: #3f729b;
     }
     .contraindications li::before {
       color: #c24a4a;
@@ -123,19 +189,19 @@
     }
     .procedure-steps {
       margin-top: 1rem;
-      background: #f2f9ed;
+      background: #f4f9fd;
       border-radius: 1.4rem;
       padding: 1.2rem 1.2rem;
-      border: 1px solid #c5ddb2;
+      border: 1px solid #c5daea;
     }
     .step {
       display: flex;
       gap: 0.9rem;
-      margin-bottom: 1.1rem;
+      margin-bottom: 1rem;
       align-items: flex-start;
     }
     .step-num {
-      background: #43612e;
+      background: #2c5a7a;
       color: white;
       font-weight: bold;
       border-radius: 50%;
@@ -152,11 +218,11 @@
       flex: 1;
       margin: 0;
       font-weight: 500;
-      color: #1e3312;
+      color: #152e3f;
     }
     .step strong {
-      color: #2d4b1e;
-      background: #fff8e0;
+      color: #1a4b66;
+      background: #fff6e0;
       padding: 0.1rem 0.4rem;
       border-radius: 0.3rem;
     }
@@ -166,7 +232,6 @@
       padding: 1.2rem;
       margin-top: 1rem;
       border-left: 5px solid #c8a45c;
-      font-style: normal;
     }
     .comm-phrase {
       background: white;
@@ -197,27 +262,122 @@
       height: 100%;
       border: 0;
     }
+    .chart-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.8rem;
+      background: white;
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+    .chart-table th {
+      background: #3f729b;
+      color: white;
+      padding: 0.6rem;
+      font-size: 0.9rem;
+    }
+    .chart-table td {
+      padding: 0.5rem;
+      border: 1px solid #d0e0f0;
+    }
+    .quiz-section {
+      background: #f3f9f2;
+      border-radius: 2rem;
+      padding: 1.8rem;
+      margin: 2rem 0 1.5rem;
+      border: 1px solid #c8e0c0;
+    }
+    .quiz-section h2 {
+      color: #2d5420;
+      border-left: 6px solid #5f8b4a;
+      padding-left: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .question-block {
+      background: white;
+      border-radius: 1.4rem;
+      padding: 1.3rem;
+      margin-bottom: 1.4rem;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+      border: 1px solid #daecd0;
+    }
+    .question-text {
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      color: #1e3a20;
+    }
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.6rem;
+    }
+    .option-btn {
+      background: #f1f7ee;
+      border: 1.5px solid #b8d3a8;
+      border-radius: 2rem;
+      padding: 0.5rem 1.3rem;
+      font-weight: 600;
+      color: #2b4822;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-size: 0.9rem;
+    }
+    .option-btn:hover {
+      background: #e0f0d5;
+      border-color: #6e9b5a;
+    }
+    .option-btn.selected-correct {
+      background: #c8e6b5;
+      border-color: #2e7d32;
+      color: #1b4c1b;
+      font-weight: 700;
+    }
+    .option-btn.selected-wrong {
+      background: #f9d6d6;
+      border-color: #c0392b;
+      color: #7b2c2c;
+      font-weight: 700;
+    }
+    .feedback {
+      font-size: 0.9rem;
+      margin-top: 0.4rem;
+      font-weight: 600;
+      min-height: 1.5rem;
+    }
+    .correct-feedback { color: #1f6d2f; }
+    .wrong-feedback { color: #b13b3b; }
+    .reset-btn {
+      background: #e7eff7;
+      border: none;
+      border-radius: 2rem;
+      padding: 0.6rem 1.8rem;
+      font-weight: 700;
+      color: #1b4b6c;
+      cursor: pointer;
+      margin-top: 0.8rem;
+      border: 1px solid #b8cee4;
+      transition: 0.2s;
+    }
+    .reset-btn:hover { background: #d4e3f3; }
     .footer-note {
-      margin-top: 2rem;
-      background: #eef5e7;
+      margin-top: 1.8rem;
+      background: #e8f0f6;
       border-radius: 2rem;
       padding: 1rem 1.8rem;
       display: flex;
       align-items: center;
       gap: 1rem;
       font-weight: 600;
-      color: #2c4720;
+      color: #1d3f55;
       flex-wrap: wrap;
     }
-    .footer-note i {
-      font-size: 1.6rem;
-    }
     hr {
-      border: 1px solid #d7e7ca;
-      margin: 1.8rem 0 1rem;
+      border: 1px solid #d4e3f0;
+      margin: 1.5rem 0 1rem;
     }
-    @media (max-width: 600px) {
-      body { padding: 1rem 0.8rem; }
+    @media (max-width: 650px) {
+      body { padding: 1rem 0.6rem; }
       .guide-container { padding: 1.5rem; }
       h1 { font-size: 1.8rem; }
     }
@@ -225,159 +385,380 @@
 </head>
 <body>
 <div class="guide-container">
-  <h1>
-    🩺 Bowel Evacuation (Digital Removal)
-    <span>CNA skills</span>
-  </h1>
-  <div class="subtitle">
-    <span>📋 Fecal impaction · Digital stimulation · Nurse delegation</span>
+  <!-- Audio control with speed adjustment -->
+  <div class="audio-bar">
+    <span style="font-weight:600; color:#1b4b6c;">🔊 Listen to study guide</span>
+    <div class="audio-controls">
+      <div class="speed-control">
+        <label for="speedSelect">Speed:</label>
+        <select id="speedSelect">
+          <option value="0.7">0.7x (Slow)</option>
+          <option value="0.8">0.8x</option>
+          <option value="0.9" selected>0.9x (Normal)</option>
+          <option value="1.0">1.0x</option>
+        </select>
+      </div>
+      <button class="audio-btn" id="speakBtn">▶️ Read Aloud</button>
+      <button class="audio-btn pause" id="pauseBtn" style="display:none;">⏸️ Pause</button>
+      <button class="audio-btn stop" id="stopBtn" style="display:none;">⏹️ Stop</button>
+    </div>
   </div>
 
-  <!-- INDICATIONS & CONTRAINDICATIONS side by side -->
+  <h1>
+    🩺 Urinary Catheterization & Specimen Collection
+    <span>CNA complete skills</span>
+  </h1>
+  <div class="subtitle">
+    <span>📋 Indwelling catheter · Male & Female · Urine sample · I&O charting · Infection prevention</span>
+  </div>
+
+  <!-- INDICATIONS & CONTRAINDICATIONS -->
   <div class="card-grid">
     <div class="card indications">
-      <h2>✅ Indications</h2>
+      <h2>✅ Indications for Catheterization</h2>
       <ul>
-        <li><strong>Fecal impaction</strong> (hard stool in rectum)</li>
-        <li>Failure of other bowel protocols (laxatives, suppositories)</li>
-        <li>Spinal cord injury (neurogenic bowel)</li>
-        <li>Ordered by licensed nurse / care plan</li>
-        <li>Digital stimulation for reflex bowel</li>
-        <li>Patient unable to expel stool despite urge</li>
+        <li><strong>Urinary retention</strong> (unable to void naturally).</li>
+        <li><strong>Accurate output monitoring</strong> in critically ill patients.</li>
+        <li><strong>Bladder irrigation</strong> or medication instillation.</li>
+        <li><strong>Neurogenic bladder</strong> dysfunction.</li>
+        <li><strong>Surgical procedures</strong> requiring empty bladder.</li>
+        <li><strong>Urinary incontinence</strong> with perineal wound care.</li>
+        <li><strong>End-of-life comfort</strong> care.</li>
       </ul>
     </div>
     <div class="card contraindications">
-      <h2>⛔ Contraindications</h2>
+      <h2>⛔ Contraindications / Cautions</h2>
       <ul>
-        <li><strong>Cardiac history:</strong> recent MI, bradycardia, vagal risk</li>
-        <li>Rectal bleeding / hemorrhoids / fissures</li>
-        <li>Rectal or colon surgery recent</li>
-        <li>Severe abdominal pain unknown cause</li>
-        <li>Immunocompromised / neutropenic (risk of infection)</li>
-        <li>Lack of provider order or outside CNA scope</li>
-        <li>Patient refusal / inability to consent</li>
+        <li><strong>Suspected urethral trauma</strong> (blood at meatus).</li>
+        <li>Known <strong>urethral stricture</strong> or obstruction.</li>
+        <li>Recent <strong>prostate or bladder surgery</strong>.</li>
+        <li>Active <strong>urinary tract infection</strong> (relative).</li>
+        <li><strong>Allergy</strong> to latex or catheter materials.</li>
+        <li>Patient <strong>refusal</strong> or inability to consent.</li>
       </ul>
     </div>
   </div>
 
-  <!-- STEP BY STEP PROCEDURE -->
-  <div class="card procedure" style="grid-column: span 1;">
-    <h2>🛁 Step-by-Step Procedure</h2>
+  <!-- CONDITIONS THAT REQUIRE CATHETERIZATION -->
+  <div class="card" style="margin-bottom:1.5rem;">
+    <h2>🩻 Conditions Often Requiring Catheterization</h2>
+    <ul style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem;">
+      <li>Spinal cord injury (neurogenic bladder)</li>
+      <li>Acute kidney injury (strict I&O)</li>
+      <li>Congestive heart failure (fluid balance)</li>
+      <li>Post-operative urinary retention</li>
+      <li>Benign prostatic hyperplasia (BPH)</li>
+      <li>Stroke with incontinence</li>
+      <li>Severe burns (fluid management)</li>
+      <li>Multiple sclerosis</li>
+    </ul>
+  </div>
+
+  <!-- TYPES OF CATHETERS & WHEN TO CHANGE -->
+  <div class="card-grid">
+    <div class="card types">
+      <h2>📚 Types of Catheters</h2>
+      <ul>
+        <li><strong>Indwelling (Foley) catheter</strong> – balloon retained, continuous drainage.</li>
+        <li><strong>Straight (intermittent) catheter</strong> – drain and remove immediately.</li>
+        <li><strong>External (condom) catheter</strong> – male only, sheath over penis.</li>
+        <li><strong>Suprapubic catheter</strong> – surgically placed through abdomen.</li>
+        <li><strong>Coudé catheter</strong> – curved tip for enlarged prostate.</li>
+      </ul>
+    </div>
+    <div class="card types">
+      <h2>⏰ When to Change / Replace</h2>
+      <ul>
+        <li>Per facility policy (usually every 2-4 weeks).</li>
+        <li>If blockage, leaking, or encrustation occurs.</li>
+        <li>Signs of infection (cloudy urine, odor, fever).</li>
+        <li>After accidental dislodgement or balloon rupture.</li>
+        <li><strong>CNA role:</strong> Report changes, never change independently.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FLUID INTAKE & OUTPUT CHARTING -->
+  <div class="card charting">
+    <h2>📊 Fluid Intake & Output (I&O) Charting</h2>
+    <p style="margin-bottom:0.8rem;"><strong>Why it matters:</strong> Monitors kidney function, fluid balance, helps diagnose dehydration/overload, guides treatment in heart failure, renal disease, and critical care.</p>
+    <table class="chart-table">
+      <thead><tr><th>Intake (mL)</th><th>Output (mL)</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Oral fluids (water, juice)</td><td>Urine (catheter bag)</td><td>Record every shift</td></tr>
+        <tr><td>IV fluids</td><td>Emesis / diarrhea</td><td>Note color, clarity</td></tr>
+        <tr><td>Tube feedings</td><td>Drainage (JP, NG)</td><td>Report oliguria <30mL/hr</td></tr>
+        <tr><td>Ice chips (half volume)</td><td>Diaphoresis estimate</td><td>Weigh diapers if needed</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:0.8rem;"><strong>CNA responsibility:</strong> Accurately measure and document all intake and output. Empty catheter bag at end of shift, record amount, note characteristics.</p>
+  </div>
+
+  <!-- PROCEDURE STEPS -->
+  <div class="card procedure">
+    <h2>🛁 Catheterization Procedure (CNA assist role)</h2>
     <div class="procedure-steps">
-      <div class="step">
-        <div class="step-num">1</div>
-        <p><strong>Verify order & identify patient.</strong> Check care plan, get nurse delegation if needed. Introduce yourself.</p>
+      <div class="step"><div class="step-num">1</div><p><strong>Verify order & identify patient.</strong> Gather sterile kit, appropriate catheter size, drainage bag.</p></div>
+      <div class="step"><div class="step-num">2</div><p><strong>Hand hygiene & sterile gloves.</strong> Nurse performs sterile insertion; CNA assists with positioning, lighting, supplies.</p></div>
+      <div class="step"><div class="step-num">3</div><p><strong>Positioning:</strong> <strong>Female</strong> – dorsal recumbent (knees bent, legs apart). <strong>Male</strong> – supine with legs slightly apart.</p></div>
+      <div class="step"><div class="step-num">4</div><p><strong>Cleanse urethral area</strong> with antiseptic solution. Female: separate labia. Male: retract foreskin if present.</p></div>
+      <div class="step"><div class="step-num">5</div><p><strong>Lubricate catheter</strong> (sterile lubricant). Insert gently until urine flows, then advance slightly more before inflating balloon.</p></div>
+      <div class="step"><div class="step-num">6</div><p><strong>Secure catheter</strong> to thigh (female) or lower abdomen (male) to prevent traction. Keep drainage bag below bladder.</p></div>
+      <div class="step"><div class="step-num">7</div><p><strong>Document:</strong> time, size, balloon volume, urine characteristics, patient tolerance.</p></div>
+    </div>
+  </div>
+
+  <!-- URINE SPECIMEN COLLECTION -->
+  <div class="card procedure" style="margin-top:1rem;">
+    <h2>🧪 Urine Sample Collection (from catheter)</h2>
+    <div class="procedure-steps">
+      <div class="step"><div class="step-num">1</div><p><strong>Clamp tubing</strong> below sampling port for 10-15 minutes (if no urine in tubing).</p></div>
+      <div class="step"><div class="step-num">2</div><p><strong>Hand hygiene & gloves.</strong> Clean sampling port with alcohol swab vigorously.</p></div>
+      <div class="step"><div class="step-num">3</div><p><strong>Use sterile syringe</strong> to aspirate urine from port. <strong>Never collect from drainage bag.</strong></p></div>
+      <div class="step"><div class="step-num">4</div><p><strong>Transfer to sterile specimen container.</strong> Label immediately at bedside.</p></div>
+      <div class="step"><div class="step-num">5</div><p><strong>Unclamp tubing,</strong> send to lab within 30 min or refrigerate.</p></div>
+    </div>
+  </div>
+
+  <!-- VIDEO SECTION -->
+  <div class="card video-card" style="margin-top:1.5rem;">
+    <h2>🎥 Watch Demonstrations</h2>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top:0.8rem;">
+      <div>
+        <p style="font-weight:700; margin-bottom:0.4rem;">📌 Catheterization (Male & Female)</p>
+        <div class="video-wrapper">
+          <iframe src="https://www.youtube.com/embed/zznXUZSf-BM" title="Catheterization procedure demonstration" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
       </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <p><strong>Hand hygiene & gloves.</strong> Apply PPE (gown, goggles if splash risk). Gather supplies: water-soluble lubricant, chux pad, bedpan/commode, wipes, plastic bag.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <p><strong>Explain procedure & ensure privacy.</strong> "I'll help remove stool that's blocking. It may feel pressure." Raise bed to safe height.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">4</div>
-        <p><strong>Position patient.</strong> Left side-lying (Sims' position) with knees flexed. Protect bedding with pad.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">5</div>
-        <p><strong>Lubricate gloved index finger.</strong> Use generous water-soluble lubricant. Warm gel slightly if possible.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">6</div>
-        <p><strong>Gentle insertion.</strong> Ask patient to breathe slowly. Insert finger slowly into rectum, directing toward umbilicus.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">7</div>
-        <p><strong>Break up or stimulate.</strong> For impaction: gently break hardened stool with scissor motion. Remove pieces. <strong>Stop if vagal reaction</strong> (dizziness, sweating, slow pulse).</p>
-      </div>
-      <div class="step">
-        <div class="step-num">8</div>
-        <p><strong>Monitor patient continuously.</strong> Watch for discomfort, bleeding, or sudden change. Keep communication.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">9</div>
-        <p><strong>Clean & position.</strong> Clean anal area gently. Remove gloves, assist to bedpan/commode if needed. Offer hygiene.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">10</div>
-        <p><strong>Document & report.</strong> Note amount, consistency, color, patient tolerance, vital signs if indicated. Report to nurse immediately any abnormality.</p>
+      <div>
+        <p style="font-weight:700; margin-bottom:0.4rem;">🧪 Urine sample from catheter</p>
+        <div class="video-wrapper">
+          <iframe src="https://www.youtube.com/embed/YfYWB5r_qrc" title="Urine specimen collection demonstration" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- YOUTUBE VIDEO SECTION with your link -->
-  <div class="card video-card" style="margin-top: 1.5rem;">
-    <h2>🎥 Watch Demonstration</h2>
-    <p style="margin-bottom: 0.8rem; font-weight: 500; color: #3a4d2d;">📌 Observe proper technique, positioning, and communication during digital bowel evacuation.</p>
-    <div class="video-wrapper">
-      <iframe src="https://www.youtube.com/embed/6GhdESRDkqY" 
-              title="Bowel evacuation procedure demonstration" 
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-              allowfullscreen>
-      </iframe>
-    </div>
-    <p style="font-size: 0.85rem; margin-top: 0.6rem; color: #5c6b4a;"><span style="background: #fff3cd; padding: 0.2rem 0.6rem; border-radius: 1rem;">⚠️ Educational use only</span> • Follow your facility's protocols and scope of practice.</p>
-  </div>
-
-  <!-- WHAT TO BE CAREFUL FOR (safety points) -->
-  <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 1.2rem 0 1rem;">
-    <div style="flex: 1; min-width: 230px; background: #fff6f0; border-radius: 1.5rem; padding: 1.3rem; border: 1px solid #fad9c1;">
-      <h3 style="color:#ac4a2c; margin-bottom:0.8rem; display: flex; gap:0.3rem;">⚠️ Be Careful For</h3>
-      <ul style="list-style-type: none;">
-        <li style="padding-left: 1.4rem;">🔹 <strong>Vagal nerve stimulation</strong> → bradycardia, hypotension</li>
-        <li style="padding-left: 1.4rem;">🔹 Rectal perforation (never force)</li>
-        <li style="padding-left: 1.4rem;">🔹 Bleeding or severe pain → stop immediately</li>
-        <li style="padding-left: 1.4rem;">🔹 Infection risk (strict asepsis)</li>
-        <li style="padding-left: 1.4rem;">🔹 Autonomic dysreflexia in spinal injury</li>
-        <li style="padding-left: 1.4rem;">🔹 Embarrassment / anxiety</li>
-      </ul>
-    </div>
-    <div style="flex: 1; min-width: 230px; background: #f5f9ff; border-radius: 1.5rem; padding: 1.3rem; border: 1px solid #c9daf0;">
-      <h3 style="color:#2c5282; margin-bottom:0.8rem;">🛡️ Key safety measures</h3>
-      <ul style="list-style-type: none;">
-        <li style="padding-left: 1.4rem;">✔ Use only <strong>water-soluble lubricant</strong></li>
-        <li style="padding-left: 1.4rem;">✔ Never more than gentle pressure</li>
-        <li style="padding-left: 1.4rem;">✔ Stop if patient complains of sharp pain</li>
-        <li style="padding-left: 1.4rem;">✔ Have emergency call light within reach</li>
-        <li style="padding-left: 1.4rem;">✔ Two-person assistance if patient confused</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- COMMUNICATION SKILLS SECTION -->
-  <div class="card communication" style="margin-top:0.8rem;">
+  <!-- COMMUNICATION SKILLS -->
+  <div class="card communication" style="margin-top:1.5rem;">
     <h2>🗣️ Communication Skills & Therapeutic Approach</h2>
     <div class="comm-box">
-      <p style="font-weight: 600; margin-bottom: 0.8rem;">✨ <strong>Before, during, and after the procedure – use calm, respectful language.</strong></p>
-      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;">
-        <span class="comm-phrase">"I'm here to help you feel more comfortable."</span>
-        <span class="comm-phrase">"You may feel some pressure; please breathe slowly."</span>
-        <span class="comm-phrase">"Let me know if you need me to stop at any moment."</span>
-        <span class="comm-phrase">"I'll keep you covered as much as possible."</span>
-        <span class="comm-phrase">"You're doing great, almost finished."</span>
-        <span class="comm-phrase">"Would you like a moment to rest?"</span>
+      <p style="font-weight:600; margin-bottom:0.8rem;">✨ <strong>Before, during, and after catheter care – use clear, respectful language.</strong></p>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+        <span class="comm-phrase">"I'm going to help with your catheter care. I'll keep you covered."</span>
+        <span class="comm-phrase">"You may feel some pressure or a cool sensation."</span>
+        <span class="comm-phrase">"Please let me know if anything feels uncomfortable."</span>
+        <span class="comm-phrase">"We need a urine sample from the catheter; it won't hurt."</span>
+        <span class="comm-phrase">"I'll clean the port first to keep everything sterile."</span>
+        <span class="comm-phrase">"Thank you for your patience, we're almost done."</span>
       </div>
-      <ul style="margin-top: 1.2rem; list-style-type: none;">
-        <li style="padding-left: 1.4rem;">💬 <strong>Introduce yourself</strong> and your role ("I'm [Name], CNA, I'll assist with your bowel care.")</li>
-        <li style="padding-left: 1.4rem;">💬 <strong>Active listening</strong> – acknowledge fears, answer questions honestly.</li>
-        <li style="padding-left: 1.4rem;">💬 <strong>Privacy & dignity</strong> – keep body covered, expose only necessary area.</li>
-        <li style="padding-left: 1.4rem;">💬 <strong>Non-verbal cues</strong> – gentle eye contact, unhurried movements.</li>
-        <li style="padding-left: 1.4rem;">💬 <strong>Check understanding</strong> – "Do you have any questions before we start?"</li>
-        <li style="padding-left: 1.4rem;">💬 <strong>Report feelings</strong> – encourage patient to tell you about dizziness, pain, or urge to push.</li>
+      <ul style="margin-top:1.2rem; list-style-type:none;">
+        <li style="padding-left:1.4rem;">💬 <strong>Privacy & dignity</strong> – always drape patient, expose only necessary area.</li>
+        <li style="padding-left:1.4rem;">💬 <strong>Explain steps</strong> in simple terms before touching patient.</li>
+        <li style="padding-left:1.4rem;">💬 <strong>Active listening</strong> – acknowledge anxiety, especially with first-time catheterization.</li>
+        <li style="padding-left:1.4rem;">💬 <strong>Report promptly</strong> – tell nurse if patient reports burning, pain, or urgency.</li>
       </ul>
     </div>
+  </div>
+
+  <!-- INTERACTIVE QUIZ (10 questions) -->
+  <div class="quiz-section">
+    <h2>📝 Knowledge Check (10 Questions)</h2>
+    <p style="margin-bottom:1.2rem; color:#2d4b20;">Select an answer for each question. You'll see immediate feedback.</p>
+    <div id="quizContainer"></div>
+    <button class="reset-btn" id="resetQuizBtn">🔄 Reset Quiz</button>
+    <p style="margin-top:0.8rem; font-size:0.9rem; color:#4a6040;" id="scoreDisplay"></p>
   </div>
 
   <hr>
   <div class="footer-note">
     <span style="font-size:1.8rem;">📘</span> 
-    <span><strong>Remember:</strong> Digital removal is performed only under a nurse's delegation or facility policy. Always follow scope of practice. Document thoroughly and report changes immediately.</span>
-  </div>
-  <div style="text-align: right; margin-top: 0.8rem; font-size: 0.9rem; color: #5d6b4b;">
-    CNA clinical guide · bowel evacuation procedure
+    <span><strong>Remember:</strong> CNAs assist with catheter care and specimen collection under nurse delegation. Never insert or change a catheter independently. Maintain sterile technique, document I&O accurately, and report abnormalities immediately.</span>
   </div>
 </div>
+
+<script>
+  (function() {
+    // ----- QUIZ DATA (10 questions) -----
+    const quizData = [
+      { question: "1. Which of the following is a common indication for urinary catheterization?", options: ["Routine convenience", "Urinary retention", "Mild dehydration", "Patient request"], correct: 1, explanation: "Urinary retention (inability to void) is a valid medical indication for catheterization." },
+      { question: "2. What is an absolute contraindication for catheter insertion?", options: ["Fever", "Suspected urethral trauma", "Frequent urination", "Diabetes"], correct: 1, explanation: "Blood at the urethral meatus suggests trauma; catheterization could worsen injury." },
+      { question: "3. Which condition often requires an indwelling catheter for accurate output monitoring?", options: ["Common cold", "Acute kidney injury", "Mild headache", "Arthritis"], correct: 1, explanation: "Acute kidney injury requires strict intake and output monitoring to assess renal function." },
+      { question: "4. Which type of catheter is designed with a curved tip for enlarged prostate?", options: ["Foley catheter", "Straight catheter", "Coudé catheter", "External catheter"], correct: 2, explanation: "The Coudé catheter has a curved tip to navigate around an enlarged prostate." },
+      { question: "5. When collecting a urine specimen from an indwelling catheter, where should you obtain the sample?", options: ["From the drainage bag", "From the sampling port using sterile technique", "By disconnecting the catheter", "From the bedside commode"], correct: 1, explanation: "Always use the needleless sampling port after cleaning with alcohol. Never use drainage bag urine." },
+      { question: "6. What is the correct positioning for a female patient during catheter insertion?", options: ["Left side-lying (Sims')", "Dorsal recumbent (knees bent, legs apart)", "Prone position", "High Fowler's position"], correct: 1, explanation: "Dorsal recumbent allows proper visualization of the urethral meatus for female catheterization." },
+      { question: "7. Why is accurate intake and output (I&O) charting important?", options: ["It's optional paperwork", "It monitors kidney function and fluid balance", "Only for surgical patients", "To count meals"], correct: 1, explanation: "I&O charting helps detect fluid imbalance, kidney dysfunction, and guides medical treatment." },
+      { question: "8. A CNA notices the catheter tubing is tugging at the patient's thigh. What should the CNA do?", options: ["Ignore it if urine flows", "Re-secure the catheter gently to prevent traction", "Remove the catheter", "Increase fluid intake"], correct: 1, explanation: "Proper securement prevents urethral injury and accidental dislodgement." },
+      { question: "9. How often should a Foley catheter typically be changed per facility policy?", options: ["Every day", "Every 2-4 weeks", "Once a year", "Only when blocked"], correct: 1, explanation: "Most facilities change indwelling catheters every 2-4 weeks to reduce infection risk." },
+      { question: "10. Which statement best demonstrates therapeutic communication before catheter care?", options: ["\"This won't take long, just relax.\"", "\"I'm going to help with your catheter care. I'll keep you covered and explain each step.\"", "\"You need to stay completely still.\"", "\"The nurse will do everything, don't worry.\""], correct: 1, explanation: "Offering privacy, explaining steps, and respecting dignity are essential communication skills." }
+    ];
+
+    let userAnswers = new Array(quizData.length).fill(null);
+    const quizContainer = document.getElementById('quizContainer');
+    const resetBtn = document.getElementById('resetQuizBtn');
+    const scoreDisplay = document.getElementById('scoreDisplay');
+
+    function renderQuiz() {
+      let html = '';
+      quizData.forEach((q, index) => {
+        html += `<div class="question-block" id="question-${index}">`;
+        html += `<div class="question-text">${q.question}</div><div class="options">`;
+        q.options.forEach((opt, optIndex) => {
+          let btnClass = 'option-btn';
+          if (userAnswers[index] !== null && userAnswers[index] === optIndex) {
+            btnClass += (optIndex === q.correct) ? ' selected-correct' : ' selected-wrong';
+          }
+          html += `<button class="${btnClass}" data-qindex="${index}" data-optindex="${optIndex}">${opt}</button>`;
+        });
+        html += `</div><div class="feedback" id="feedback-${index}">`;
+        if (userAnswers[index] !== null) {
+          html += (userAnswers[index] === q.correct) ? `<span class="correct-feedback">✅ Correct! ${q.explanation}</span>` : `<span class="wrong-feedback">❌ Incorrect. ${q.explanation}</span>`;
+        }
+        html += `</div></div>`;
+      });
+      quizContainer.innerHTML = html;
+      updateScore();
+      attachQuizEvents();
+    }
+
+    function attachQuizEvents() {
+      document.querySelectorAll('.option-btn').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          const qIndex = parseInt(this.getAttribute('data-qindex'));
+          const optIndex = parseInt(this.getAttribute('data-optindex'));
+          if (userAnswers[qIndex] !== null) return;
+          userAnswers[qIndex] = optIndex;
+          renderQuiz();
+        });
+      });
+    }
+
+    function updateScore() {
+      let correctCount = 0;
+      userAnswers.forEach((ans, idx) => { if (ans === quizData[idx].correct) correctCount++; });
+      scoreDisplay.textContent = `Score: ${correctCount} / ${quizData.length}`;
+    }
+
+    function resetQuiz() {
+      userAnswers = new Array(quizData.length).fill(null);
+      renderQuiz();
+    }
+    resetBtn.addEventListener('click', resetQuiz);
+    renderQuiz();
+
+    // ----- TEXT-TO-SPEECH with adjustable speed and voice selection -----
+    const speakBtn = document.getElementById('speakBtn');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const stopBtn = document.getElementById('stopBtn');
+    const speedSelect = document.getElementById('speedSelect');
+    let speechSynth = window.speechSynthesis;
+    let utterance = null;
+    let isPaused = false;
+
+    function getTextContent() {
+      const container = document.querySelector('.guide-container');
+      const clone = container.cloneNode(true);
+      const quizEl = clone.querySelector('.quiz-section');
+      if (quizEl) quizEl.remove();
+      const audioBar = clone.querySelector('.audio-bar');
+      if (audioBar) audioBar.remove();
+      return clone.textContent.replace(/\s+/g, ' ').trim();
+    }
+
+    function getBestVoice() {
+      const voices = speechSynth.getVoices();
+      // Prefer a female English voice that sounds natural
+      const preferredVoices = voices.filter(v => 
+        v.lang.startsWith('en') && 
+        (v.name.includes('Female') || v.name.includes('Samantha') || v.name.includes('Karen') || v.name.includes('Moira') || v.name.includes('Susan'))
+      );
+      if (preferredVoices.length > 0) return preferredVoices[0];
+      // Fallback to any English voice
+      const englishVoices = voices.filter(v => v.lang.startsWith('en'));
+      if (englishVoices.length > 0) return englishVoices[0];
+      return voices[0];
+    }
+
+    function startReading() {
+      if (speechSynth.speaking && !isPaused) {
+        speechSynth.cancel();
+      }
+      if (isPaused && utterance) {
+        speechSynth.resume();
+        isPaused = false;
+        updateButtonsForPlaying();
+        return;
+      }
+      const text = getTextContent();
+      utterance = new SpeechSynthesisUtterance(text);
+      const selectedVoice = getBestVoice();
+      if (selectedVoice) {
+        utterance.voice = selectedVoice;
+      }
+      utterance.rate = parseFloat(speedSelect.value);
+      utterance.pitch = 1.0;
+      utterance.volume = 1.0;
+
+      utterance.onstart = () => {
+        updateButtonsForPlaying();
+      };
+      utterance.onend = () => {
+        resetButtons();
+      };
+      utterance.onerror = () => {
+        resetButtons();
+      };
+      speechSynth.speak(utterance);
+    }
+
+    function pauseReading() {
+      if (speechSynth.speaking && !isPaused) {
+        speechSynth.pause();
+        isPaused = true;
+        speakBtn.style.display = 'inline-flex';
+        pauseBtn.style.display = 'none';
+        stopBtn.style.display = 'inline-flex';
+        speakBtn.textContent = '▶️ Resume';
+      }
+    }
+
+    function stopReading() {
+      if (speechSynth.speaking || isPaused) {
+        speechSynth.cancel();
+      }
+      resetButtons();
+    }
+
+    function updateButtonsForPlaying() {
+      isPaused = false;
+      speakBtn.style.display = 'none';
+      pauseBtn.style.display = 'inline-flex';
+      stopBtn.style.display = 'inline-flex';
+      pauseBtn.textContent = '⏸️ Pause';
+    }
+
+    function resetButtons() {
+      isPaused = false;
+      speakBtn.style.display = 'inline-flex';
+      pauseBtn.style.display = 'none';
+      stopBtn.style.display = 'none';
+      speakBtn.textContent = '▶️ Read Aloud';
+      utterance = null;
+    }
+
+    // Load voices (they may load async)
+    speechSynth.onvoiceschanged = () => {
+      getBestVoice();
+    };
+
+    speakBtn.addEventListener('click', startReading);
+    pauseBtn.addEventListener('click', pauseReading);
+    stopBtn.addEventListener('click', stopReading);
+
+    // Initial button states
+    pauseBtn.style.display = 'none';
+    stopBtn.style.display = 'none';
+  })();
+</script>
 </body>
 </html>
