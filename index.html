@@ -189,7 +189,7 @@
             color: #15803d;
         }
 
-        /* Adolescent section - non-table content */
+        /* Adolescent section */
         .adolescent-block {
             display: flex;
             flex-wrap: wrap;
@@ -269,6 +269,69 @@
             opacity: 0.9;
         }
 
+        /* ==================== STUDENT INFO FORM ==================== */
+        .student-info-form {
+            background: #f0f9ff;
+            border: 2px solid #bae6fd;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .student-info-form h3 {
+            color: #0369a1;
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: flex-end;
+        }
+
+        .form-group {
+            flex: 1 1 200px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: #374151;
+            font-size: 0.85rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.6rem 0.8rem;
+            border: 2px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+        }
+
+        .form-group input.error {
+            border-color: #ef4444;
+            background: #fef2f2;
+        }
+
+        .form-error {
+            color: #dc2626;
+            font-size: 0.8rem;
+            margin-top: 0.2rem;
+            display: none;
+        }
+
+        /* ==================== BUTTONS ==================== */
         .btn {
             display: inline-block;
             padding: 0.65rem 1.5rem;
@@ -280,6 +343,23 @@
             transition: all 0.2s ease;
             text-decoration: none;
             letter-spacing: 0.3px;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-send {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            color: white;
+            font-size: 1rem;
+            padding: 0.8rem 2rem;
+            box-shadow: 0 2px 8px rgba(5, 150, 105, 0.3);
+        }
+        .btn-send:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.4);
         }
 
         .btn-reset {
@@ -294,10 +374,18 @@
             background: #fbbf24;
             color: #78350f;
         }
-        .btn-show-answers:hover {
+        .btn-show-answers:hover:not(:disabled) {
             background: #f59e0b;
         }
 
+        .button-row {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        /* ==================== QUESTION CARDS ==================== */
         .question-card {
             background: #f8fafc;
             border: 1px solid #e2e8f0;
@@ -431,6 +519,100 @@
             color: #b45309;
         }
 
+        /* ==================== ALERT / MODAL ==================== */
+        .alert-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            display: none;
+        }
+
+        .alert-overlay.active {
+            display: flex;
+        }
+
+        .alert-box {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .alert-box.success {
+            border-top: 5px solid #10b981;
+        }
+        .alert-box.error {
+            border-top: 5px solid #ef4444;
+        }
+        .alert-box.warning {
+            border-top: 5px solid #f59e0b;
+        }
+
+        .alert-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .alert-box h3 {
+            margin-bottom: 0.5rem;
+            color: #1e293b;
+        }
+        .alert-box p {
+            color: #64748b;
+            margin-bottom: 1.2rem;
+            font-style: normal;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+            margin-right: 0.5rem;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ==================== PROGRESS BAR ==================== */
+        .progress-container {
+            margin-bottom: 1rem;
+        }
+        .progress-bar-bg {
+            background: #e2e8f0;
+            border-radius: 10px;
+            height: 10px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%);
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+        .progress-text {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 0.3rem;
+            text-align: right;
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
             body {
@@ -459,6 +641,9 @@
             }
             .score-box .score-number {
                 font-size: 2rem;
+            }
+            .form-row {
+                flex-direction: column;
             }
         }
 
@@ -751,9 +936,7 @@
             <div class="section-header">5. Adolescence (13-18 Years)</div>
             <div class="section-body">
                 <p>Puberty, abstract thought (formal operations), identity formation. A <strong>second period of rapid growth</strong>. Key focus is on Stages of Psychosocial & Sexual Maturity (Tanner Stages).</p>
-
                 <div class="adolescent-block">
-                    <!-- Early Adolescence -->
                     <div class="adolescent-stage">
                         <h4>🔹 Early Adolescence (11-14 years)</h4>
                         <ul>
@@ -762,8 +945,6 @@
                             <li><strong>Social:</strong> Intense peer group conformity, struggles for independence from parents, same-sex friendships still common. Moodiness and risk-taking begin.</li>
                         </ul>
                     </div>
-
-                    <!-- Middle Adolescence -->
                     <div class="adolescent-stage">
                         <h4>🔹 Middle Adolescence (15-17 years)</h4>
                         <ul>
@@ -772,8 +953,6 @@
                             <li><strong>Social:</strong> Dating, romantic relationships, intense feelings, experimentation with identity (clothes, music, beliefs). Conflict with parents peaks over control issues.</li>
                         </ul>
                     </div>
-
-                    <!-- Late Adolescence -->
                     <div class="adolescent-stage">
                         <h4>🔹 Late Adolescence (18-19+ years)</h4>
                         <ul>
@@ -783,14 +962,10 @@
                         </ul>
                     </div>
                 </div>
-
-                <!-- Adolescent Red Flags Table -->
                 <div style="margin-top: 1.5rem;">
                     <table style="min-width: 600px;">
                         <thead>
-                            <tr>
-                                <th style="background: #dc2626;">🚩 Red Flags (Adolescence)</th>
-                            </tr>
+                            <tr><th style="background: #dc2626;">🚩 Red Flags (Adolescence)</th></tr>
                         </thead>
                         <tbody>
                             <tr>
@@ -808,7 +983,6 @@
                         </tbody>
                     </table>
                 </div>
-
                 <div class="guidance" style="margin-top: 1rem;">
                     <strong>🩺 Anticipatory Guidance (13-18y):</strong> Confidential care using the <strong>HEADSSS</strong> psychosocial interview framework (Home, Education/Employment, Activities, Drugs, Sexuality, Suicide/Depression, Safety). Discuss safe driving, consent, contraception/STIs, healthy relationships, body image, sleep hygiene, and gradual transition to adult care.
                 </div>
@@ -826,261 +1000,126 @@
         </div>
 
         <!-- ==================== REVISION MCQs ==================== -->
-        <div class="section">
+        <div class="section" id="mcq-section">
             <div class="section-header mcq-section-header">📝 Revision MCQs — Test Your Knowledge (30 Questions)</div>
             <div class="section-body" id="mcq-container">
                 <div class="mcq-intro">
                     <div class="score-box">
                         <div class="score-number" id="score-display">0/30</div>
-                        <div class="score-label">Your Score</div>
+                        <div class="score-label">Questions Answered</div>
                     </div>
-                    <div style="display: flex; gap: 0.8rem; flex-wrap: wrap;">
-                        <button class="btn btn-show-answers" onclick="showAllAnswers()">🔑 Reveal All Answers</button>
-                        <button class="btn btn-reset" onclick="resetQuiz()">🔄 Reset Quiz</button>
+                    <div style="flex:1; min-width: 200px;">
+                        <div class="progress-container">
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" id="progress-bar"></div>
+                            </div>
+                            <div class="progress-text" id="progress-text">0 of 30 answered</div>
+                        </div>
                     </div>
                 </div>
-                <p style="font-style: normal; color: #475569; margin-bottom: 1.5rem;">
-                    Select one answer per question. Click on any option to see immediate feedback. Correct answers turn <span style="color:#166534;font-weight:600;">green</span>, wrong answers turn <span style="color:#991b1b;font-weight:600;">red</span>.
+
+                <!-- Student Info Form -->
+                <div class="student-info-form" id="student-form">
+                    <h3>👤 Student Information (Required to Submit Results)</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="student-name">Full Name *</label>
+                            <input type="text" id="student-name" placeholder="Enter your full name" required>
+                            <div class="form-error" id="name-error">Please enter your name.</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="student-id">Student ID / Registration Number</label>
+                            <input type="text" id="student-id" placeholder="Optional">
+                        </div>
+                        <div class="form-group">
+                            <label for="student-email">Your Email Address</label>
+                            <input type="email" id="student-email" placeholder="your.email@example.com">
+                            <div class="form-error" id="email-error">Please enter a valid email address.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <p style="font-style: normal; color: #475569; margin-bottom: 1rem;">
+                    ⚠️ <strong>Instructions:</strong> Answer all 30 questions. When finished, click <strong>"Send Results"</strong> to submit your answers via email. After submission, you will see the correct answers and explanations.
                 </p>
 
                 <div id="questions-wrapper">
                     <!-- Questions are injected by JavaScript -->
                 </div>
+
+                <div class="button-row" style="justify-content: center; margin-top: 2rem;">
+                    <button class="btn btn-send" id="btn-send" onclick="sendResults()">
+                        📧 Send Results to mjosuit@gmail.com
+                    </button>
+                    <button class="btn btn-reset" onclick="resetQuiz()">🔄 Reset All Answers</button>
+                </div>
+
+                <div id="post-submit-actions" style="display:none; text-align: center; margin-top: 1.5rem;">
+                    <p style="color:#166534; font-weight:600; font-style:normal;">✅ Results submitted! You can now review the correct answers below.</p>
+                    <button class="btn btn-show-answers" onclick="revealAnswers()">🔑 Reveal Correct Answers & Explanations</button>
+                </div>
             </div>
         </div>
+    </div>
 
+    <!-- Alert/Modal Overlay -->
+    <div class="alert-overlay" id="alert-overlay">
+        <div class="alert-box" id="alert-box">
+            <div class="alert-icon" id="alert-icon"></div>
+            <h3 id="alert-title"></h3>
+            <p id="alert-message"></p>
+            <button class="btn" id="alert-btn" onclick="closeAlert()">OK</button>
+        </div>
     </div>
 
     <script>
-        const quizData = [
+        const QUIZ_DATA = [
             // --- Infancy (Q1-Q8) ---
-            {
-                id: 1,
-                question: "At what age does the social smile typically emerge?",
-                options: ["At birth", "2 weeks", "2 months", "6 months"],
-                correct: 2,
-                explanation: "The social smile is a crucial developmental milestone that emerges around 2 months of age. It indicates intact vision, cognition, and social engagement."
-            },
-            {
-                id: 2,
-                question: "A 4-month-old infant is brought for a well-child check. Which milestone would be most concerning if absent?",
-                options: ["Rolling from supine to prone", "Sitting without support", "Head control and reaching for objects", "Stranger anxiety"],
-                correct: 2,
-                explanation: "By 4 months, an infant should have good head control and reach for objects. Not reaching and persistent head lag are red flags. Sitting without support is a 6-9 month milestone, and rolling supine-to-prone occurs closer to 5-6 months."
-            },
-            {
-                id: 3,
-                question: "A 9-month-old infant is NOT sitting independently. Which of the following is the most appropriate next step?",
-                options: ["Reassure parents this is normal", "Schedule a follow-up in 3 months", "Refer for developmental evaluation", "Order an MRI of the brain"],
-                correct: 2,
-                explanation: "Not sitting independently by 9 months is a significant red flag and warrants prompt referral for formal developmental assessment rather than watchful waiting."
-            },
-            {
-                id: 4,
-                question: "A 12-month-old child should be able to do all of the following EXCEPT:",
-                options: ["Walk independently", "Use a mature pincer grasp", "Say 1-2 words with meaning", "Wave bye-bye"],
-                correct: 0,
-                explanation: "At 12 months, a child walks with one hand held or stands alone momentarily. Independent walking typically develops between 12-15 months. The pincer grasp, 1-2 meaningful words, and waving bye-bye are all expected at 12 months."
-            },
-            {
-                id: 5,
-                question: "Which reflex should have integrated (disappeared) by 4 months of age?",
-                options: ["Rooting reflex", "Babinski reflex", "Deep tendon reflexes", "Pupillary light reflex"],
-                correct: 0,
-                explanation: "The rooting reflex is a primitive reflex that typically integrates by 3-4 months. The Babinski reflex persists until about 12 months. Deep tendon and pupillary light reflexes are permanent."
-            },
-            {
-                id: 6,
-                question: "At what age should an infant first transfer an object from one hand to another?",
-                options: ["2 months", "4 months", "6 months", "9 months"],
-                correct: 2,
-                explanation: "Hand-to-hand transfer is a 6-month milestone. At 4 months, the infant reaches and grasps with a palmar grasp. The pincer grasp emerges at 9 months and matures at 12 months."
-            },
-            {
-                id: 7,
-                question: "A mother reports her 6-month-old has started to cry when strangers approach. This behavior is:",
-                options: ["A red flag for autism", "A normal developmental phenomenon (stranger anxiety) that begins around 6 months", "Separation anxiety which peaks at 12 months", "A sign of poor attachment"],
-                correct: 1,
-                explanation: "Stranger recognition and mild wariness begins around 6 months. Stranger anxiety peaks at 9 months. This is a normal social-emotional milestone, not a red flag."
-            },
-            {
-                id: 8,
-                question: "Regarding anticipatory guidance for a 2-month-old, which advice is most critical for SIDS prevention?",
-                options: ["Side sleeping position", "'Back to Sleep' — supine sleeping position", "Co-sleeping in the same bed", "Using a soft mattress"],
-                correct: 1,
-                explanation: "The 'Back to Sleep' campaign recommends supine sleeping position to reduce SIDS risk. Prone or side sleeping, co-sleeping, and soft bedding all increase the risk."
-            },
-
+            { id: 1, question: "At what age does the social smile typically emerge?", options: ["At birth", "2 weeks", "2 months", "6 months"], correct: 2, explanation: "The social smile is a crucial developmental milestone that emerges around 2 months of age. It indicates intact vision, cognition, and social engagement." },
+            { id: 2, question: "A 4-month-old infant is brought for a well-child check. Which milestone would be most concerning if absent?", options: ["Rolling from supine to prone", "Sitting without support", "Head control and reaching for objects", "Stranger anxiety"], correct: 2, explanation: "By 4 months, an infant should have good head control and reach for objects. Not reaching and persistent head lag are red flags. Sitting without support is a 6-9 month milestone." },
+            { id: 3, question: "A 9-month-old infant is NOT sitting independently. Which of the following is the most appropriate next step?", options: ["Reassure parents this is normal", "Schedule a follow-up in 3 months", "Refer for developmental evaluation", "Order an MRI of the brain"], correct: 2, explanation: "Not sitting independently by 9 months is a significant red flag and warrants prompt referral for formal developmental assessment rather than watchful waiting." },
+            { id: 4, question: "A 12-month-old child should be able to do all of the following EXCEPT:", options: ["Walk independently", "Use a mature pincer grasp", "Say 1-2 words with meaning", "Wave bye-bye"], correct: 0, explanation: "At 12 months, a child walks with one hand held or stands alone momentarily. Independent walking typically develops between 12-15 months." },
+            { id: 5, question: "Which reflex should have integrated (disappeared) by 4 months of age?", options: ["Rooting reflex", "Babinski reflex", "Deep tendon reflexes", "Pupillary light reflex"], correct: 0, explanation: "The rooting reflex is a primitive reflex that typically integrates by 3-4 months. The Babinski reflex persists until about 12 months." },
+            { id: 6, question: "At what age should an infant first transfer an object from one hand to another?", options: ["2 months", "4 months", "6 months", "9 months"], correct: 2, explanation: "Hand-to-hand transfer is a 6-month milestone. The pincer grasp emerges at 9 months and matures at 12 months." },
+            { id: 7, question: "A mother reports her 6-month-old has started to cry when strangers approach. This behavior is:", options: ["A red flag for autism", "A normal developmental phenomenon (stranger anxiety) that begins around 6 months", "Separation anxiety which peaks at 12 months", "A sign of poor attachment"], correct: 1, explanation: "Stranger recognition and mild wariness begins around 6 months. Stranger anxiety peaks at 9 months. This is a normal social-emotional milestone." },
+            { id: 8, question: "Regarding anticipatory guidance for a 2-month-old, which advice is most critical for SIDS prevention?", options: ["Side sleeping position", "'Back to Sleep' — supine sleeping position", "Co-sleeping in the same bed", "Using a soft mattress"], correct: 1, explanation: "The 'Back to Sleep' campaign recommends supine sleeping position to reduce SIDS risk. Prone/side sleeping, co-sleeping, and soft bedding all increase risk." },
             // --- Toddler (Q9-Q15) ---
-            {
-                id: 9,
-                question: "A 15-month-old is brought for a check-up. All of the following are expected milestones EXCEPT:",
-                options: ["Walks independently", "Says 3-5 words", "Builds a tower of 6 blocks", "Points to body parts"],
-                correct: 2,
-                explanation: "A 15-month-old builds a tower of 2 blocks. A tower of 6 blocks is a 2-year milestone. Independent walking, 3-5 words, and pointing to body parts are all expected at 15 months."
-            },
-            {
-                id: 10,
-                question: "What is the minimum number of words a child should say by 18 months to be considered within the normal range?",
-                options: ["3-5 words", "10+ words", "50+ words", "2-word sentences"],
-                correct: 1,
-                explanation: "By 18 months, a child should have at least 10 words. Less than 6 words at 18 months is a red flag. 50+ words and 2-word sentences are 2-year milestones."
-            },
-            {
-                id: 11,
-                question: "A 2-year-old child is brought by parents who are concerned about speech. The child says 'mama,' 'dada,' 'ball,' and 'juice' but no word combinations. What is your assessment?",
-                options: ["This is normal for age", "This is a significant delay — refer immediately", "This is mildly delayed — reassess at 3 years", "This is normal if the child is bilingual"],
-                correct: 1,
-                explanation: "At 2 years, a child should use 2-word phrases. Having only 4 single words falls below the expected 50+ word vocabulary and is a significant red flag requiring prompt referral."
-            },
-            {
-                id: 12,
-                question: "Parallel play is characteristic of which age group?",
-                options: ["9-12 months", "12-18 months", "2 years", "4 years"],
-                correct: 2,
-                explanation: "Parallel play (playing alongside but not with other children) is typical for 2-year-olds. Cooperative play emerges around 3-4 years."
-            },
-            {
-                id: 13,
-                question: "A 3-year-old should be able to do all of the following EXCEPT:",
-                options: ["Ride a tricycle", "Copy a circle", "Tie shoelaces", "Use 3-word sentences"],
-                correct: 2,
-                explanation: "Tying shoelaces is a 5-6 year skill. Riding a tricycle, copying a circle, and using 3-word sentences are all expected 3-year-old milestones."
-            },
-            {
-                id: 14,
-                question: "What is the most common cause of 'toilet training readiness' in a toddler?",
-                options: ["Ability to walk independently", "Staying dry for 2 hours and showing interest", "Reaching 2 years of age", "Ability to verbalize toileting needs"],
-                correct: 1,
-                explanation: "Toilet training readiness signs include staying dry for at least 2 hours, showing interest in the toilet, ability to follow simple instructions, and discomfort with wet diapers. Age alone is not an indicator."
-            },
-            {
-                id: 15,
-                question: "A 2.5-year-old frequently says 'No!' and has temper tantrums. This behavior represents:",
-                options: ["Oppositional defiant disorder", "Normal autonomy development (Erikson's Autonomy vs. Shame/Doubt)", "Poor parenting", "Speech delay frustration"],
-                correct: 1,
-                explanation: "This is classic 'Terrible Twos' behavior corresponding to Erikson's stage of Autonomy vs. Shame/Doubt. Striving for independence is normal and healthy at this age."
-            },
-
+            { id: 9, question: "A 15-month-old is brought for a check-up. All of the following are expected milestones EXCEPT:", options: ["Walks independently", "Says 3-5 words", "Builds a tower of 6 blocks", "Points to body parts"], correct: 2, explanation: "A 15-month-old builds a tower of 2 blocks. A tower of 6 blocks is a 2-year milestone." },
+            { id: 10, question: "What is the minimum number of words a child should say by 18 months to be considered within the normal range?", options: ["3-5 words", "10+ words", "50+ words", "2-word sentences"], correct: 1, explanation: "By 18 months, a child should have at least 10 words. Less than 6 words at 18 months is a red flag." },
+            { id: 11, question: "A 2-year-old child is brought by parents concerned about speech. The child says 'mama,' 'dada,' 'ball,' and 'juice' but no word combinations. What is your assessment?", options: ["This is normal for age", "This is a significant delay — refer immediately", "This is mildly delayed — reassess at 3 years", "This is normal if the child is bilingual"], correct: 1, explanation: "At 2 years, a child should use 2-word phrases. Having only 4 single words falls below the expected 50+ word vocabulary and is a significant red flag." },
+            { id: 12, question: "Parallel play is characteristic of which age group?", options: ["9-12 months", "12-18 months", "2 years", "4 years"], correct: 2, explanation: "Parallel play (playing alongside but not with other children) is typical for 2-year-olds. Cooperative play emerges around 3-4 years." },
+            { id: 13, question: "A 3-year-old should be able to do all of the following EXCEPT:", options: ["Ride a tricycle", "Copy a circle", "Tie shoelaces", "Use 3-word sentences"], correct: 2, explanation: "Tying shoelaces is a 5-6 year skill. Riding a tricycle, copying a circle, and using 3-word sentences are all 3-year milestones." },
+            { id: 14, question: "What is the most common indicator of toilet training readiness in a toddler?", options: ["Ability to walk independently", "Staying dry for 2 hours and showing interest", "Reaching 2 years of age", "Ability to verbalize toileting needs"], correct: 1, explanation: "Toilet training readiness signs include staying dry for at least 2 hours, showing interest, ability to follow simple instructions, and discomfort with wet diapers." },
+            { id: 15, question: "A 2.5-year-old frequently says 'No!' and has temper tantrums. This behavior represents:", options: ["Oppositional defiant disorder", "Normal autonomy development (Erikson's Autonomy vs. Shame/Doubt)", "Poor parenting", "Speech delay frustration"], correct: 1, explanation: "This is classic 'Terrible Twos' behavior corresponding to Erikson's Autonomy vs. Shame/Doubt stage. Striving for independence is normal." },
             // --- Preschool (Q16-Q20) ---
-            {
-                id: 16,
-                question: "A 4-year-old child draws a person with a head and two legs but no body or arms. This drawing is:",
-                options: ["A red flag for cognitive delay", "Normal for age (3 parts expected)", "Advanced for age", "A sign of poor fine motor skills"],
-                correct: 1,
-                explanation: "At 4 years, a child is expected to draw a person with 3 parts. A head with two legs counts as 3 parts and is age-appropriate. By 5 years, 6+ parts are expected."
-            },
-            {
-                id: 17,
-                question: "At what age can a child typically copy a square?",
-                options: ["3 years", "4 years", "5 years", "6 years"],
-                correct: 1,
-                explanation: "Copying a square is a 4-4.5 year visual-motor milestone. At 3 years, a child copies a circle; at 5 years, a triangle; and at 6 years, a diamond."
-            },
-            {
-                id: 18,
-                question: "Magical thinking and fantasy play are most characteristic of which age?",
-                options: ["2 years", "3 years", "4 years", "8 years"],
-                correct: 2,
-                explanation: "Magical thinking peaks during preschool years, particularly around 4 years. Children believe in imaginary friends, monsters, and that their thoughts can cause events. This is a normal part of cognitive development."
-            },
-            {
-                id: 19,
-                question: "A 5-year-old child is unable to name any colors. This is:",
-                options: ["Normal — color naming develops at 6 years", "A potential red flag — most 5-year-olds can name 4 colors", "Normal if the child is male", "A sign of color blindness only"],
-                correct: 1,
-                explanation: "By 5 years, a child should be able to name at least 4 colors. Inability to do so, combined with other delays, may warrant further evaluation."
-            },
-            {
-                id: 20,
-                question: "Which gross motor milestone is expected at age 5?",
-                options: ["Hops on one foot", "Rides a tricycle", "Skips", "Walks upstairs alternating feet"],
-                correct: 2,
-                explanation: "Skipping is a 5-year-old milestone. Hopping on one foot and walking upstairs alternating feet are 4-year milestones. Riding a tricycle is a 3-year milestone."
-            },
-
+            { id: 16, question: "A 4-year-old child draws a person with a head and two legs but no body or arms. This drawing is:", options: ["A red flag for cognitive delay", "Normal for age (3 parts expected)", "Advanced for age", "A sign of poor fine motor skills"], correct: 1, explanation: "At 4 years, a child is expected to draw a person with 3 parts. A head with two legs counts as 3 parts and is age-appropriate." },
+            { id: 17, question: "At what age can a child typically copy a square?", options: ["3 years", "4 years", "5 years", "6 years"], correct: 1, explanation: "Copying a square is a 4-4.5 year visual-motor milestone. At 3 years: circle; at 5 years: triangle; at 6 years: diamond." },
+            { id: 18, question: "Magical thinking and fantasy play are most characteristic of which age?", options: ["2 years", "3 years", "4 years", "8 years"], correct: 2, explanation: "Magical thinking peaks during preschool years, particularly around 4 years. Children believe in imaginary friends and that thoughts can cause events." },
+            { id: 19, question: "A 5-year-old child is unable to name any colors. This is:", options: ["Normal — color naming develops at 6 years", "A potential red flag — most 5-year-olds can name 4 colors", "Normal if the child is male", "A sign of color blindness only"], correct: 1, explanation: "By 5 years, a child should be able to name at least 4 colors. Inability to do so warrants further evaluation." },
+            { id: 20, question: "Which gross motor milestone is expected at age 5?", options: ["Hops on one foot", "Rides a tricycle", "Skips", "Walks upstairs alternating feet"], correct: 2, explanation: "Skipping is a 5-year-old milestone. Hopping on one foot and walking upstairs alternating feet are 4-year milestones." },
             // --- School Age (Q21-Q25) ---
-            {
-                id: 21,
-                question: "According to Erikson, the primary psychosocial crisis of school-age children (6-12 years) is:",
-                options: ["Trust vs. Mistrust", "Autonomy vs. Shame/Doubt", "Initiative vs. Guilt", "Industry vs. Inferiority"],
-                correct: 3,
-                explanation: "Industry vs. Inferiority is the stage for school-age children, where they develop competence through academic and social achievements. Failure leads to feelings of inadequacy."
-            },
-            {
-                id: 22,
-                question: "At what age do the first signs of puberty typically begin in girls (breast buds — thelarche)?",
-                options: ["8 years", "10 years", "12 years", "14 years"],
-                correct: 1,
-                explanation: "Thelarche (breast budding) typically begins around 10 years (range 8-13). Onset before 8 years in girls is considered precocious puberty and is a red flag."
-            },
-            {
-                id: 23,
-                question: "Which of the following is a red flag in a 7-year-old?",
-                options: ["Prefers same-sex friends", "Is learning to read simple words", "Persistent enuresis (bedwetting) during day and night", "Enjoys team sports"],
-                correct: 2,
-                explanation: "Persistent daytime enuresis/encopresis at age 6-7 is a red flag. Nighttime enuresis alone may still be normal. Preferring same-sex peers and learning to read are age-appropriate."
-            },
-            {
-                id: 24,
-                question: "Concrete operational thinking (understanding cause/effect, logical thinking about concrete objects) develops at approximately:",
-                options: ["2-3 years", "4-5 years", "7-11 years", "12+ years"],
-                correct: 2,
-                explanation: "According to Piaget, the Concrete Operational stage occurs from approximately 7-11 years. Abstract/formal operational thinking begins around 12 years."
-            },
-            {
-                id: 25,
-                question: "A 9-year-old boy shows early signs of puberty (pubic hair, testicular enlargement). This is:",
-                options: ["Normal — puberty starts at 9 in boys", "A red flag — precocious puberty is defined as onset <9 years in boys", "Likely due to obesity only", "A normal variant requiring no follow-up"],
-                correct: 1,
-                explanation: "Precocious puberty in boys is defined as testicular enlargement or pubic hair before 9 years. This warrants evaluation by a pediatric endocrinologist."
-            },
-
+            { id: 21, question: "According to Erikson, the primary psychosocial crisis of school-age children (6-12 years) is:", options: ["Trust vs. Mistrust", "Autonomy vs. Shame/Doubt", "Initiative vs. Guilt", "Industry vs. Inferiority"], correct: 3, explanation: "Industry vs. Inferiority is the stage for school-age children, where they develop competence through achievements. Failure leads to inadequacy." },
+            { id: 22, question: "At what age do the first signs of puberty typically begin in girls (breast buds — thelarche)?", options: ["8 years", "10 years", "12 years", "14 years"], correct: 1, explanation: "Thelarche typically begins around 10 years (range 8-13). Onset before 8 years in girls is precocious puberty — a red flag." },
+            { id: 23, question: "Which of the following is a red flag in a 7-year-old?", options: ["Prefers same-sex friends", "Is learning to read simple words", "Persistent enuresis (bedwetting) during day and night", "Enjoys team sports"], correct: 2, explanation: "Persistent daytime enuresis/encopresis at age 6-7 is a red flag. Nighttime enuresis alone may be normal. Other options are age-appropriate." },
+            { id: 24, question: "Concrete operational thinking (understanding cause/effect, logical thinking about concrete objects) develops at approximately:", options: ["2-3 years", "4-5 years", "7-11 years", "12+ years"], correct: 2, explanation: "According to Piaget, Concrete Operational stage: ~7-11 years. Abstract/formal operational thinking begins around 12 years." },
+            { id: 25, question: "A 9-year-old boy shows early signs of puberty (pubic hair, testicular enlargement). This is:", options: ["Normal — puberty starts at 9 in boys", "A red flag — precocious puberty is defined as onset <9 years in boys", "Likely due to obesity only", "A normal variant requiring no follow-up"], correct: 1, explanation: "Precocious puberty in boys: testicular enlargement or pubic hair before 9 years. This warrants endocrinology evaluation." },
             // --- Adolescence (Q26-Q30) ---
-            {
-                id: 26,
-                question: "Absence of breast development by age 13 in girls is termed:",
-                options: ["Precocious puberty", "Primary amenorrhea", "Delayed puberty", "Turner syndrome pathognomonic sign"],
-                correct: 2,
-                explanation: "Delayed puberty in girls is defined as no breast development by age 13 or no menarche by age 15-16. While Turner syndrome should be considered, delayed puberty has multiple possible etiologies."
-            },
-            {
-                id: 27,
-                question: "The 'imaginary audience' and 'personal fable' are cognitive phenomena most associated with:",
-                options: ["Preschool years", "Early adolescence", "Late adolescence", "Adulthood"],
-                correct: 1,
-                explanation: "These are features of adolescent egocentrism, described by David Elkind, peaking in early adolescence (11-14 years). The imaginary audience is the belief that everyone is watching you; the personal fable is the belief in one's uniqueness and invulnerability."
-            },
-            {
-                id: 28,
-                question: "The HEADSSS assessment is a psychosocial screening tool used primarily for:",
-                options: ["Infants", "Toddlers", "School-age children", "Adolescents"],
-                correct: 3,
-                explanation: "HEADSSS (Home, Education/Employment, Activities, Drugs, Sexuality, Suicide/Depression, Safety) is a structured psychosocial interview specifically designed for confidential adolescent care."
-            },
-            {
-                id: 29,
-                question: "According to Erikson, the major psychosocial crisis of adolescence is:",
-                options: ["Industry vs. Inferiority", "Identity vs. Role Confusion", "Intimacy vs. Isolation", "Generativity vs. Stagnation"],
-                correct: 1,
-                explanation: "Identity vs. Role Confusion is the central task of adolescence. The adolescent must develop a stable sense of self and personal identity."
-            },
-            {
-                id: 30,
-                question: "A 16-year-old patient requests confidential care. The most appropriate response is:",
-                options: ["Refuse — all care must involve parents", "Provide confidential care for sensitive issues while encouraging parent communication", "Notify parents immediately", "Only provide care with a court order"],
-                correct: 1,
-                explanation: "Best practice in adolescent medicine involves providing confidential care for sensitive issues (sexual health, mental health, substance use) while actively encouraging communication with parents. This respects autonomy while promoting family involvement."
-            }
+            { id: 26, question: "Absence of breast development by age 13 in girls is termed:", options: ["Precocious puberty", "Primary amenorrhea", "Delayed puberty", "Turner syndrome pathognomonic sign"], correct: 2, explanation: "Delayed puberty in girls: no breast development by age 13 or no menarche by age 15-16. Multiple etiologies possible." },
+            { id: 27, question: "The 'imaginary audience' and 'personal fable' are cognitive phenomena most associated with:", options: ["Preschool years", "Early adolescence", "Late adolescence", "Adulthood"], correct: 1, explanation: "These are features of adolescent egocentrism (David Elkind), peaking in early adolescence (11-14 years)." },
+            { id: 28, question: "The HEADSSS assessment is a psychosocial screening tool used primarily for:", options: ["Infants", "Toddlers", "School-age children", "Adolescents"], correct: 3, explanation: "HEADSSS (Home, Education/Employment, Activities, Drugs, Sexuality, Suicide/Depression, Safety) is designed for confidential adolescent care." },
+            { id: 29, question: "According to Erikson, the major psychosocial crisis of adolescence is:", options: ["Industry vs. Inferiority", "Identity vs. Role Confusion", "Intimacy vs. Isolation", "Generativity vs. Stagnation"], correct: 1, explanation: "Identity vs. Role Confusion is the central task of adolescence — developing a stable sense of self and personal identity." },
+            { id: 30, question: "A 16-year-old patient requests confidential care. The most appropriate response is:", options: ["Refuse — all care must involve parents", "Provide confidential care for sensitive issues while encouraging parent communication", "Notify parents immediately", "Only provide care with a court order"], correct: 1, explanation: "Best practice: provide confidential care for sensitive issues while actively encouraging communication with parents. Respects autonomy while promoting family involvement." }
         ];
 
+        const RECIPIENT_EMAIL = "mjosuit@gmail.com";
         let userAnswers = {};
-        let score = 0;
+        let resultsSubmitted = false;
+        let answersRevealed = false;
 
         function buildQuiz() {
             const wrapper = document.getElementById('questions-wrapper');
             let html = '';
-            quizData.forEach((q, index) => {
+            QUIZ_DATA.forEach((q, index) => {
                 html += `
                 <div class="question-card" id="q-card-${q.id}">
                     <div class="question-number">Question ${index + 1} of 30</div>
@@ -1101,93 +1140,321 @@
                 `;
             });
             wrapper.innerHTML = html;
-            updateScoreDisplay();
+            updateProgress();
         }
 
         function selectAnswer(qId, optIndex) {
-            // Prevent changing answer after selection
-            if (userAnswers[qId] !== undefined) return;
+            // Prevent changing after submission
+            if (resultsSubmitted && answersRevealed) return;
+            if (answersRevealed) return;
+            // Allow changing answer before submission
+            if (resultsSubmitted) return;
 
-            const questionData = quizData.find(q => q.id === qId);
-            const correctIndex = questionData.correct;
-            const isCorrect = (optIndex === correctIndex);
+            const questionData = QUIZ_DATA.find(q => q.id === qId);
+
+            // Remove previous selection styling for this question
+            const card = document.getElementById(`q-card-${qId}`);
+            const allOptions = card.querySelectorAll('.option-item');
+            allOptions.forEach(opt => {
+                opt.classList.remove('selected', 'correct-answer', 'wrong-answer');
+            });
+
+            // Mark new selection
+            const selectedOption = document.getElementById(`q${qId}-opt${optIndex}`);
+            selectedOption.classList.add('selected');
+
+            // Update radio button
+            const radio = document.getElementById(`q${qId}_r${optIndex}`);
+            radio.checked = true;
 
             // Store answer
             userAnswers[qId] = optIndex;
-            if (isCorrect) score++;
 
-            // Update UI
-            const card = document.getElementById(`q-card-${qId}`);
+            // Clear any previous feedback/explanation (in case they're changing answer)
             const feedbackDiv = document.getElementById(`feedback-${qId}`);
             const explanationDiv = document.getElementById(`explanation-${qId}`);
+            feedbackDiv.className = 'feedback-message';
+            feedbackDiv.textContent = '';
+            explanationDiv.classList.remove('show');
+            card.classList.remove('answered-correct', 'answered-wrong');
 
-            // Highlight selected option
-            const selectedOption = document.getElementById(`q${qId}-opt${optIndex}`);
-            const correctOption = document.getElementById(`q${qId}-opt${correctIndex}`);
-
-            if (isCorrect) {
-                selectedOption.classList.add('correct-answer');
-                card.classList.add('answered-correct');
-                feedbackDiv.className = 'feedback-message correct-feedback show';
-                feedbackDiv.textContent = '✅ Correct! Well done.';
-            } else {
-                selectedOption.classList.add('wrong-answer');
-                correctOption.classList.add('correct-answer');
-                card.classList.add('answered-wrong');
-                feedbackDiv.className = 'feedback-message wrong-feedback show';
-                feedbackDiv.textContent = `❌ Incorrect. The correct answer is ${String.fromCharCode(65 + correctIndex)}.`;
-            }
-
-            // Show explanation
-            explanationDiv.classList.add('show');
-
-            // Disable all radio buttons for this question
-            const radios = document.querySelectorAll(`input[name="q${qId}"]`);
-            radios.forEach(r => r.disabled = true);
-
-            updateScoreDisplay();
+            updateProgress();
         }
 
-        function showAllAnswers() {
-            quizData.forEach(q => {
-                if (userAnswers[q.id] === undefined) {
-                    // Mark as if they answered wrong to reveal correct answer
-                    const correctIndex = q.correct;
-                    const correctOption = document.getElementById(`q${q.id}-opt${correctIndex}`);
-                    correctOption.classList.add('correct-answer');
-                    const explanationDiv = document.getElementById(`explanation-${q.id}`);
-                    explanationDiv.classList.add('show');
-                    const feedbackDiv = document.getElementById(`feedback-${q.id}`);
-                    feedbackDiv.className = 'feedback-message wrong-feedback show';
-                    feedbackDiv.textContent = `ℹ️ Answer revealed: ${String.fromCharCode(65 + correctIndex)} is correct.`;
-                    // Disable radios
-                    const radios = document.querySelectorAll(`input[name="q${q.id}"]`);
-                    radios.forEach(r => r.disabled = true);
-                    // Mark card
-                    const card = document.getElementById(`q-card-${q.id}`);
-                    card.classList.add('answered-wrong');
-                }
+        function updateProgress() {
+            const answeredCount = Object.keys(userAnswers).length;
+            const pct = Math.round((answeredCount / 30) * 100);
+            document.getElementById('progress-bar').style.width = pct + '%';
+            document.getElementById('progress-text').textContent = answeredCount + ' of 30 answered';
+            document.getElementById('score-display').textContent = answeredCount + '/30';
+        }
+
+        function validateForm() {
+            const nameInput = document.getElementById('student-name');
+            const emailInput = document.getElementById('student-email');
+            const nameError = document.getElementById('name-error');
+            const emailError = document.getElementById('email-error');
+            let valid = true;
+
+            // Reset errors
+            nameInput.classList.remove('error');
+            emailInput.classList.remove('error');
+            nameError.style.display = 'none';
+            emailError.style.display = 'none';
+
+            // Validate name
+            if (!nameInput.value.trim()) {
+                nameInput.classList.add('error');
+                nameError.style.display = 'block';
+                valid = false;
+            }
+
+            // Validate email (only if provided)
+            if (emailInput.value.trim() && !isValidEmail(emailInput.value.trim())) {
+                emailInput.classList.add('error');
+                emailError.style.display = 'block';
+                valid = false;
+            }
+
+            return valid;
+        }
+
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        function getAllQuestionsAnswered() {
+            return Object.keys(userAnswers).length === 30;
+        }
+
+        function sendResults() {
+            // Validate form
+            if (!validateForm()) {
+                showAlert('warning', '⚠️', 'Missing Information', 'Please fill in your name before submitting. Email is optional but recommended.');
+                return;
+            }
+
+            if (!getAllQuestionsAnswered()) {
+                const answered = Object.keys(userAnswers).length;
+                showAlert('warning', '⚠️', 'Incomplete Quiz', `You have only answered ${answered} of 30 questions. Please answer all questions before submitting.`);
+                return;
+            }
+
+            // Show loading state
+            const sendBtn = document.getElementById('btn-send');
+            sendBtn.disabled = true;
+            sendBtn.innerHTML = '<span class="spinner"></span> Sending...';
+
+            // Build email content
+            const studentName = document.getElementById('student-name').value.trim();
+            const studentId = document.getElementById('student-id').value.trim() || 'Not provided';
+            const studentEmail = document.getElementById('student-email').value.trim() || 'Not provided';
+
+            let correctCount = 0;
+            let resultsTable = '';
+            QUIZ_DATA.forEach((q, index) => {
+                const userAnswer = userAnswers[q.id];
+                const isCorrect = (userAnswer === q.correct);
+                if (isCorrect) correctCount++;
+                const userAnswerLetter = userAnswer !== undefined ? String.fromCharCode(65 + userAnswer) : 'Not answered';
+                const correctAnswerLetter = String.fromCharCode(65 + q.correct);
+                const status = isCorrect ? '✅ Correct' : '❌ Incorrect';
+                resultsTable += `Q${index + 1}: ${status} | Your Answer: ${userAnswerLetter} | Correct: ${correctAnswerLetter}\n`;
             });
+
+            const scorePercent = Math.round((correctCount / 30) * 100);
+            const timestamp = new Date().toLocaleString();
+
+            const emailBody = `
+        ============================================
+        PEDIATRIC GROWTH & DEVELOPMENT MCQ RESULTS
+        ============================================
+
+        Student Name: ${studentName}
+        Student ID: ${studentId}
+        Student Email: ${studentEmail}
+        Date Submitted: ${timestamp}
+
+        --------------------------------------------
+        SCORE: ${correctCount} / 30 (${scorePercent}%)
+        --------------------------------------------
+
+        DETAILED RESULTS:
+        ${resultsTable}
+
+        ============================================
+        End of Results
+        ============================================
+            `.trim();
+
+            const mailtoLink = `mailto:${RECIPIENT_EMAIL}?subject=MCQ Results - ${encodeURIComponent(studentName)} (${scorePercent}%)&body=${encodeURIComponent(emailBody)}`;
+
+            // Try to open mailto link
+            try {
+                window.location.href = mailtoLink;
+            } catch (e) {
+                console.error('Error opening mail client:', e);
+            }
+
+            // Mark as submitted and enable review
+            resultsSubmitted = true;
+            sendBtn.disabled = true;
+            sendBtn.innerHTML = '✅ Results Sent!';
+            sendBtn.style.background = 'linear-gradient(135deg, #059669 0%, #047857 100%)';
+
+            // Show post-submit actions
+            document.getElementById('post-submit-actions').style.display = 'block';
+
+            // Show success alert
+            showAlert('success', '✅', 'Results Submitted!',
+                `Your results have been sent to ${RECIPIENT_EMAIL}. Score: ${correctCount}/30 (${scorePercent}%).<br><br>If your email client didn't open automatically, please check your device settings. You can now review the correct answers below.`);
+
+            // Scroll to the post-submit section
+            document.getElementById('post-submit-actions').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function revealAnswers() {
+            if (answersRevealed) return;
+            answersRevealed = true;
+
+            QUIZ_DATA.forEach(q => {
+                const card = document.getElementById(`q-card-${q.id}`);
+                const feedbackDiv = document.getElementById(`feedback-${q.id}`);
+                const explanationDiv = document.getElementById(`explanation-${q.id}`);
+                const correctIndex = q.correct;
+                const userAnswer = userAnswers[q.id];
+                const correctOption = document.getElementById(`q${q.id}-opt${correctIndex}`);
+
+                // Highlight correct answer
+                correctOption.classList.add('correct-answer');
+
+                if (userAnswer !== undefined) {
+                    const userOption = document.getElementById(`q${q.id}-opt${userAnswer}`);
+                    if (userAnswer === correctIndex) {
+                        card.classList.add('answered-correct');
+                        feedbackDiv.className = 'feedback-message correct-feedback show';
+                        feedbackDiv.textContent = '✅ Correct! Well done.';
+                    } else {
+                        userOption.classList.add('wrong-answer');
+                        card.classList.add('answered-wrong');
+                        feedbackDiv.className = 'feedback-message wrong-feedback show';
+                        feedbackDiv.textContent = `❌ Incorrect. The correct answer is ${String.fromCharCode(65 + correctIndex)}.`;
+                    }
+                } else {
+                    card.classList.add('answered-wrong');
+                    feedbackDiv.className = 'feedback-message wrong-feedback show';
+                    feedbackDiv.textContent = `⚠️ Not answered. The correct answer is ${String.fromCharCode(65 + correctIndex)}.`;
+                }
+
+                // Show explanation
+                explanationDiv.classList.add('show');
+
+                // Disable all radio buttons
+                const radios = document.querySelectorAll(`input[name="q${q.id}"]`);
+                radios.forEach(r => r.disabled = true);
+            });
+
+            // Update score display
+            let correctCount = 0;
+            QUIZ_DATA.forEach(q => {
+                if (userAnswers[q.id] === q.correct) correctCount++;
+            });
+            const pct = Math.round((correctCount / 30) * 100);
+            document.getElementById('score-display').textContent = `${correctCount}/30 (${pct}%)`;
+
+            // Hide post-submit actions
+            document.getElementById('post-submit-actions').style.display = 'none';
+
+            // Scroll to first question
+            document.getElementById('q-card-1').scrollIntoView({ behavior: 'smooth' });
         }
 
         function resetQuiz() {
-            userAnswers = {};
-            score = 0;
-            buildQuiz();
-            updateScoreDisplay();
-        }
-
-        function updateScoreDisplay() {
-            const answeredCount = Object.keys(userAnswers).length;
-            document.getElementById('score-display').textContent = `${score}/${answeredCount}${answeredCount < 30 ? ' (of ' + answeredCount + ' answered)' : ''}`;
-            if (answeredCount === 30) {
-                const pct = Math.round((score / 30) * 100);
-                document.getElementById('score-display').textContent = `${score}/30 (${pct}%)`;
+            if (resultsSubmitted && !answersRevealed) {
+                showAlert('warning', '⚠️', 'Already Submitted',
+                    'You have already submitted your results. Resetting will clear your answers, but a copy has already been sent. Do you want to continue?',
+                    true);
+                return;
             }
+
+            performReset();
         }
 
-        // Initialize quiz on page load
-        document.addEventListener('DOMContentLoaded', buildQuiz);
+        function performReset() {
+            userAnswers = {};
+            resultsSubmitted = false;
+            answersRevealed = false;
+
+            // Reset button states
+            const sendBtn = document.getElementById('btn-send');
+            sendBtn.disabled = false;
+            sendBtn.innerHTML = '📧 Send Results to mjosuit@gmail.com';
+            sendBtn.style.background = '';
+
+            // Hide post-submit actions
+            document.getElementById('post-submit-actions').style.display = 'none';
+
+            // Rebuild quiz
+            buildQuiz();
+            updateProgress();
+            document.getElementById('score-display').textContent = '0/30';
+
+            // Scroll to top of MCQ section
+            document.getElementById('mcq-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showAlert(type, icon, title, message, isResetConfirm = false) {
+            const overlay = document.getElementById('alert-overlay');
+            const alertBox = document.getElementById('alert-box');
+            const alertIcon = document.getElementById('alert-icon');
+            const alertTitle = document.getElementById('alert-title');
+            const alertMessage = document.getElementById('alert-message');
+            const alertBtn = document.getElementById('alert-btn');
+
+            alertBox.className = 'alert-box ' + type;
+            alertIcon.textContent = icon;
+            alertTitle.textContent = title;
+            alertMessage.innerHTML = message;
+
+            if (isResetConfirm) {
+                alertBtn.textContent = 'Yes, Reset';
+                alertBtn.onclick = function() {
+                    closeAlert();
+                    performReset();
+                };
+                // Add cancel button
+                if (!document.getElementById('alert-cancel-btn')) {
+                    const cancelBtn = document.createElement('button');
+                    cancelBtn.className = 'btn btn-reset';
+                    cancelBtn.textContent = 'Cancel';
+                    cancelBtn.style.marginLeft = '0.5rem';
+                    cancelBtn.id = 'alert-cancel-btn';
+                    cancelBtn.onclick = closeAlert;
+                    alertBtn.parentNode.appendChild(cancelBtn);
+                } else {
+                    document.getElementById('alert-cancel-btn').style.display = 'inline-block';
+                }
+            } else {
+                alertBtn.textContent = 'OK';
+                alertBtn.onclick = closeAlert;
+                const cancelBtn = document.getElementById('alert-cancel-btn');
+                if (cancelBtn) cancelBtn.style.display = 'none';
+            }
+
+            overlay.classList.add('active');
+        }
+
+        function closeAlert() {
+            document.getElementById('alert-overlay').classList.remove('active');
+        }
+
+        // Close alert on overlay click
+        document.addEventListener('DOMContentLoaded', function() {
+            buildQuiz();
+            document.getElementById('alert-overlay').addEventListener('click', function(e) {
+                if (e.target === this) closeAlert();
+            });
+        });
     </script>
 
 </body>
