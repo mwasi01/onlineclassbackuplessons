@@ -1,764 +1,1194 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
-  <title>CNA Complete Guide • Urinary Catheterization & Specimen Collection</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    body {
-      background: #f0f4f8;
-      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', system-ui, sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      padding: 2rem 1.5rem;
-      line-height: 1.5;
-      color: #1a2a33;
-    }
-    .guide-container {
-      max-width: 1100px;
-      width: 100%;
-      background: #ffffff;
-      border-radius: 2.5rem;
-      box-shadow: 0 20px 35px rgba(20, 40, 50, 0.12);
-      padding: 2rem 2.3rem;
-      border: 1px solid #dce7f0;
-    }
-    .audio-bar {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 0.8rem;
-      margin-bottom: 1.4rem;
-      background: #ecf3fa;
-      padding: 0.8rem 1.5rem;
-      border-radius: 3rem;
-      flex-wrap: wrap;
-    }
-    .audio-controls {
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-      flex-wrap: wrap;
-    }
-    .audio-btn {
-      background: #1b4b6c;
-      color: white;
-      border: none;
-      padding: 0.7rem 1.8rem;
-      border-radius: 2.5rem;
-      font-weight: 700;
-      font-size: 1rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      transition: 0.2s;
-      box-shadow: 0 4px 10px rgba(27,75,108,0.3);
-    }
-    .audio-btn:hover {
-      background: #123a52;
-    }
-    .audio-btn.stop {
-      background: #b14545;
-      box-shadow: 0 4px 10px rgba(177,69,69,0.3);
-    }
-    .audio-btn.pause {
-      background: #b68b40;
-      box-shadow: 0 4px 10px rgba(182,139,64,0.3);
-    }
-    .speed-control {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: white;
-      padding: 0.3rem 0.8rem;
-      border-radius: 2rem;
-      border: 1px solid #c0d4e8;
-    }
-    .speed-control label {
-      font-weight: 600;
-      font-size: 0.85rem;
-      color: #1b4b6c;
-    }
-    .speed-control select {
-      border: 1px solid #b8cee4;
-      border-radius: 1rem;
-      padding: 0.2rem 0.5rem;
-      font-weight: 600;
-      color: #1b4b6c;
-      background: #f5f9fd;
-    }
-    h1 {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-size: 2.2rem;
-      font-weight: 700;
-      color: #1b4b6c;
-      margin-bottom: 0.4rem;
-      letter-spacing: -0.3px;
-      border-bottom: 3px dashed #b8d1e6;
-      padding-bottom: 0.8rem;
-      flex-wrap: wrap;
-    }
-    h1 span {
-      background: #e3f0fa;
-      padding: 0.2rem 0.9rem;
-      border-radius: 3rem;
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: #1a4b66;
-      margin-left: 0.3rem;
-    }
-    .subtitle {
-      color: #3a5568;
-      font-weight: 500;
-      margin-bottom: 1.8rem;
-      font-size: 1.1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 1.5rem;
-      margin: 1.5rem 0 2rem;
-    }
-    .card {
-      background: #f9fcff;
-      border-radius: 1.8rem;
-      padding: 1.5rem 1.4rem;
-      box-shadow: 0 8px 18px rgba(0,0,0,0.04);
-      border: 1px solid #d9e8f5;
-      transition: transform 0.15s;
-    }
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: #9fc4e0;
-      background: #ffffff;
-    }
-    .card h2 {
-      font-size: 1.4rem;
-      font-weight: 650;
-      margin-bottom: 1.2rem;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      color: #1b4b6c;
-      border-left: 6px solid #508bb0;
-      padding-left: 0.9rem;
-    }
-    .indications h2 { border-left-color: #3b7a6b; }
-    .contraindications h2 { border-left-color: #b14e4e; }
-    .procedure h2 { border-left-color: #4f6f8f; }
-    .communication h2 { border-left-color: #b38b5b; }
-    .video-card h2 { border-left-color: #b23b4b; }
-    .charting h2 { border-left-color: #b68b40; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pediatric Growth & Development Milestones (0-18 Years) with MCQs</title>
+    <style>
+        :root {
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text: #212529;
+            --text-light: #495057;
+            --border: #dee2e6;
+            --th-bg: #0d6efd;
+            --th-text: #ffffff;
+            --red-flag-bg: #fff5f5;
+            --red-flag-border: #fecaca;
+            --red-flag-text: #dc2626;
+            --age-col-bg: #e9ecef;
+            --shadow: 0 1px 3px rgba(0,0,0,0.08);
+            --radius: 10px;
+            --correct: #166534;
+            --correct-bg: #dcfce7;
+            --wrong: #991b1b;
+            --wrong-bg: #fee2e2;
+        }
 
-    ul {
-      list-style-type: none;
-      margin-top: 0.3rem;
-    }
-    li {
-      margin-bottom: 0.7rem;
-      padding-left: 1.6rem;
-      position: relative;
-      font-weight: 500;
-      color: #1e3a4b;
-    }
-    li::before {
-      content: "●";
-      position: absolute;
-      left: 0;
-      font-weight: bold;
-      font-size: 1.2rem;
-      color: #3f729b;
-    }
-    .contraindications li::before {
-      color: #c24a4a;
-      content: "✖";
-      font-size: 1rem;
-    }
-    .procedure-steps {
-      margin-top: 1rem;
-      background: #f4f9fd;
-      border-radius: 1.4rem;
-      padding: 1.2rem 1.2rem;
-      border: 1px solid #c5daea;
-    }
-    .step {
-      display: flex;
-      gap: 0.9rem;
-      margin-bottom: 1rem;
-      align-items: flex-start;
-    }
-    .step-num {
-      background: #2c5a7a;
-      color: white;
-      font-weight: bold;
-      border-radius: 50%;
-      min-width: 28px;
-      height: 28px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.9rem;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-      margin-top: 0.1rem;
-    }
-    .step p {
-      flex: 1;
-      margin: 0;
-      font-weight: 500;
-      color: #152e3f;
-    }
-    .step strong {
-      color: #1a4b66;
-      background: #fff6e0;
-      padding: 0.1rem 0.4rem;
-      border-radius: 0.3rem;
-    }
-    .comm-box {
-      background: #fef9e8;
-      border-radius: 1.2rem;
-      padding: 1.2rem;
-      margin-top: 1rem;
-      border-left: 5px solid #c8a45c;
-    }
-    .comm-phrase {
-      background: white;
-      border-radius: 2rem;
-      padding: 0.4rem 1.2rem;
-      display: inline-block;
-      margin: 0.3rem 0.2rem;
-      font-weight: 600;
-      color: #4d3b1a;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-      border: 1px solid #eadbb8;
-    }
-    .video-wrapper {
-      position: relative;
-      width: 100%;
-      padding-bottom: 56.25%;
-      height: 0;
-      margin-top: 1.2rem;
-      border-radius: 1.2rem;
-      overflow: hidden;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
-    }
-    .video-wrapper iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-    .chart-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 0.8rem;
-      background: white;
-      border-radius: 1rem;
-      overflow: hidden;
-    }
-    .chart-table th {
-      background: #3f729b;
-      color: white;
-      padding: 0.6rem;
-      font-size: 0.9rem;
-    }
-    .chart-table td {
-      padding: 0.5rem;
-      border: 1px solid #d0e0f0;
-    }
-    .quiz-section {
-      background: #f3f9f2;
-      border-radius: 2rem;
-      padding: 1.8rem;
-      margin: 2rem 0 1.5rem;
-      border: 1px solid #c8e0c0;
-    }
-    .quiz-section h2 {
-      color: #2d5420;
-      border-left: 6px solid #5f8b4a;
-      padding-left: 1rem;
-      margin-bottom: 1.5rem;
-    }
-    .question-block {
-      background: white;
-      border-radius: 1.4rem;
-      padding: 1.3rem;
-      margin-bottom: 1.4rem;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.04);
-      border: 1px solid #daecd0;
-    }
-    .question-text {
-      font-weight: 700;
-      margin-bottom: 0.8rem;
-      color: #1e3a20;
-    }
-    .options {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-bottom: 0.6rem;
-    }
-    .option-btn {
-      background: #f1f7ee;
-      border: 1.5px solid #b8d3a8;
-      border-radius: 2rem;
-      padding: 0.5rem 1.3rem;
-      font-weight: 600;
-      color: #2b4822;
-      cursor: pointer;
-      transition: all 0.15s;
-      font-size: 0.9rem;
-    }
-    .option-btn:hover {
-      background: #e0f0d5;
-      border-color: #6e9b5a;
-    }
-    .option-btn.selected-correct {
-      background: #c8e6b5;
-      border-color: #2e7d32;
-      color: #1b4c1b;
-      font-weight: 700;
-    }
-    .option-btn.selected-wrong {
-      background: #f9d6d6;
-      border-color: #c0392b;
-      color: #7b2c2c;
-      font-weight: 700;
-    }
-    .feedback {
-      font-size: 0.9rem;
-      margin-top: 0.4rem;
-      font-weight: 600;
-      min-height: 1.5rem;
-    }
-    .correct-feedback { color: #1f6d2f; }
-    .wrong-feedback { color: #b13b3b; }
-    .reset-btn {
-      background: #e7eff7;
-      border: none;
-      border-radius: 2rem;
-      padding: 0.6rem 1.8rem;
-      font-weight: 700;
-      color: #1b4b6c;
-      cursor: pointer;
-      margin-top: 0.8rem;
-      border: 1px solid #b8cee4;
-      transition: 0.2s;
-    }
-    .reset-btn:hover { background: #d4e3f3; }
-    .footer-note {
-      margin-top: 1.8rem;
-      background: #e8f0f6;
-      border-radius: 2rem;
-      padding: 1rem 1.8rem;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      font-weight: 600;
-      color: #1d3f55;
-      flex-wrap: wrap;
-    }
-    hr {
-      border: 1px solid #d4e3f0;
-      margin: 1.5rem 0 1rem;
-    }
-    @media (max-width: 650px) {
-      body { padding: 1rem 0.6rem; }
-      .guide-container { padding: 1.5rem; }
-      h1 { font-size: 1.8rem; }
-    }
-  </style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #eef2f5;
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #0b3d5f;
+            margin-bottom: 0.3rem;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #6c757d;
+            margin-bottom: 2.5rem;
+            font-size: 1.05rem;
+        }
+
+        /* Section styling */
+        .section {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 2.5rem;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #0b3d5f 0%, #0d5e8a 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+            font-size: 1.35rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .section-body {
+            padding: 1.5rem;
+            overflow-x: auto;
+        }
+
+        .section-body p {
+            margin-bottom: 1rem;
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        .section-body p strong {
+            color: #0b3d5f;
+        }
+
+        /* Table styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            min-width: 900px;
+            margin-bottom: 0.5rem;
+        }
+
+        thead th {
+            background: var(--th-bg);
+            color: var(--th-text);
+            padding: 12px 10px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: sticky;
+            top: 0;
+            white-space: nowrap;
+        }
+
+        thead th:first-child {
+            border-radius: 6px 0 0 0;
+            width: 12%;
+        }
+
+        thead th:last-child {
+            border-radius: 0 6px 0 0;
+            width: 22%;
+        }
+
+        tbody td {
+            padding: 10px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+            border-right: 1px solid #f1f3f5;
+        }
+
+        tbody td:last-child {
+            border-right: none;
+        }
+
+        tbody tr:hover {
+            background: #f8faff;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .age-cell {
+            font-weight: 700;
+            color: #0b3d5f;
+            background: #f0f4f8;
+            white-space: nowrap;
+            text-align: center;
+            vertical-align: middle;
+            font-size: 0.95rem;
+        }
+
+        /* Red flags styling */
+        .red-flags {
+            background: var(--red-flag-bg);
+            color: var(--red-flag-text);
+            font-size: 0.85rem;
+            border-left: 3px solid var(--red-flag-text);
+            padding: 8px 10px;
+            line-height: 1.5;
+        }
+
+        .red-flags strong {
+            display: block;
+            margin-bottom: 3px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Anticipatory guidance */
+        .guidance {
+            background: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 1rem 1.5rem;
+            margin-top: 1rem;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.9rem;
+            color: #166534;
+        }
+
+        .guidance strong {
+            color: #15803d;
+        }
+
+        /* Adolescent section - non-table content */
+        .adolescent-block {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .adolescent-stage {
+            flex: 1 1 300px;
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.2rem;
+            border: 1px solid var(--border);
+        }
+
+        .adolescent-stage h4 {
+            color: #0b3d5f;
+            font-size: 1rem;
+            margin-bottom: 0.6rem;
+            border-bottom: 2px solid #0d6efd;
+            padding-bottom: 0.4rem;
+            display: inline-block;
+        }
+
+        .adolescent-stage ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .adolescent-stage ul li {
+            padding: 0.35rem 0;
+            border-bottom: 1px dotted #e9ecef;
+            font-size: 0.9rem;
+        }
+
+        .adolescent-stage ul li:last-child {
+            border-bottom: none;
+        }
+
+        .adolescent-stage ul li strong {
+            color: #0b3d5f;
+        }
+
+        /* ==================== MCQ STYLES ==================== */
+        .mcq-section-header {
+            background: linear-gradient(135deg, #6d28d9 0%, #7c3aed 100%);
+        }
+
+        .mcq-intro {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .score-box {
+            background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            text-align: center;
+            min-width: 160px;
+        }
+
+        .score-box .score-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .score-box .score-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.65rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-reset {
+            background: #e2e8f0;
+            color: #475569;
+        }
+        .btn-reset:hover {
+            background: #cbd5e1;
+        }
+
+        .btn-show-answers {
+            background: #fbbf24;
+            color: #78350f;
+        }
+        .btn-show-answers:hover {
+            background: #f59e0b;
+        }
+
+        .question-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 1.3rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .question-card.answered-correct {
+            border-color: #86efac;
+            background: #f0fdf4;
+        }
+
+        .question-card.answered-wrong {
+            border-color: #fca5a5;
+            background: #fef2f2;
+        }
+
+        .question-number {
+            font-weight: 700;
+            color: #6d28d9;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.3rem;
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 1rem;
+            color: #1e293b;
+            margin-bottom: 0.8rem;
+        }
+
+        .options-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            padding: 0.55rem 0.8rem;
+            margin-bottom: 0.35rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.15s ease;
+            border: 1.5px solid transparent;
+            font-size: 0.9rem;
+        }
+
+        .option-item:hover {
+            background: #eef2ff;
+        }
+
+        .option-item input[type="radio"] {
+            margin-top: 0.2rem;
+            accent-color: #6d28d9;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .option-item label {
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .option-item.selected {
+            background: #ede9fe;
+            border-color: #a78bfa;
+            font-weight: 500;
+        }
+
+        .option-item.correct-answer {
+            background: var(--correct-bg);
+            border-color: #86efac;
+            color: var(--correct);
+            font-weight: 600;
+        }
+
+        .option-item.wrong-answer {
+            background: var(--wrong-bg);
+            border-color: #fca5a5;
+            color: var(--wrong);
+            font-weight: 600;
+        }
+
+        .feedback-message {
+            margin-top: 0.6rem;
+            padding: 0.6rem 0.9rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            display: none;
+            font-weight: 500;
+        }
+
+        .feedback-message.show {
+            display: block;
+        }
+
+        .feedback-message.correct-feedback {
+            background: #dcfce7;
+            color: #166534;
+            border-left: 4px solid #22c55e;
+        }
+
+        .feedback-message.wrong-feedback {
+            background: #fee2e2;
+            color: #991b1b;
+            border-left: 4px solid #ef4444;
+        }
+
+        .explanation-box {
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            border-radius: 6px;
+            padding: 0.7rem 0.9rem;
+            margin-top: 0.6rem;
+            font-size: 0.85rem;
+            color: #92400e;
+            display: none;
+        }
+
+        .explanation-box.show {
+            display: block;
+        }
+
+        .explanation-box strong {
+            color: #b45309;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem 0.5rem;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
+            .section-body {
+                padding: 0.8rem;
+            }
+            table {
+                font-size: 0.78rem;
+                min-width: 700px;
+            }
+            thead th,
+            tbody td {
+                padding: 6px;
+            }
+            .adolescent-block {
+                flex-direction: column;
+            }
+            .score-box {
+                min-width: 130px;
+                padding: 0.8rem 1.2rem;
+            }
+            .score-box .score-number {
+                font-size: 2rem;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .section {
+                box-shadow: none;
+                border: 1px solid #ccc;
+                break-inside: avoid;
+                margin-bottom: 1rem;
+            }
+            thead th {
+                background: #0d6efd !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .age-cell {
+                background: #e9ecef !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .option-item {
+                cursor: default;
+            }
+            input[type="radio"] {
+                display: none;
+            }
+            .feedback-message,
+            .explanation-box {
+                display: block !important;
+            }
+            .option-item.correct-answer {
+                background: #dcfce7 !important;
+                border-color: #86efac !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
 </head>
 <body>
-<div class="guide-container">
-  <!-- Audio control with speed adjustment -->
-  <div class="audio-bar">
-    <span style="font-weight:600; color:#1b4b6c;">🔊 Listen to study guide</span>
-    <div class="audio-controls">
-      <div class="speed-control">
-        <label for="speedSelect">Speed:</label>
-        <select id="speedSelect">
-          <option value="0.7">0.7x (Slow)</option>
-          <option value="0.8">0.8x</option>
-          <option value="0.9" selected>0.9x (Normal)</option>
-          <option value="1.0">1.0x</option>
-        </select>
-      </div>
-      <button class="audio-btn" id="speakBtn">▶️ Read Aloud</button>
-      <button class="audio-btn pause" id="pauseBtn" style="display:none;">⏸️ Pause</button>
-      <button class="audio-btn stop" id="stopBtn" style="display:none;">⏹️ Stop</button>
-    </div>
-  </div>
 
-  <h1>
-    🩺 Urinary Catheterization & Specimen Collection
-    <span>CNA complete skills</span>
-  </h1>
-  <div class="subtitle">
-    <span>📋 Indwelling catheter · Male & Female · Urine sample · I&O charting · Infection prevention</span>
-  </div>
+    <div class="container">
+        <h1>📋 Pediatric Growth & Development</h1>
+        <p class="subtitle">Developmental Milestones from Birth to 18 Years</p>
 
-  <!-- INDICATIONS & CONTRAINDICATIONS -->
-  <div class="card-grid">
-    <div class="card indications">
-      <h2>✅ Indications for Catheterization</h2>
-      <ul>
-        <li><strong>Urinary retention</strong> (unable to void naturally).</li>
-        <li><strong>Accurate output monitoring</strong> in critically ill patients.</li>
-        <li><strong>Bladder irrigation</strong> or medication instillation.</li>
-        <li><strong>Neurogenic bladder</strong> dysfunction.</li>
-        <li><strong>Surgical procedures</strong> requiring empty bladder.</li>
-        <li><strong>Urinary incontinence</strong> with perineal wound care.</li>
-        <li><strong>End-of-life comfort</strong> care.</li>
-      </ul>
-    </div>
-    <div class="card contraindications">
-      <h2>⛔ Contraindications / Cautions</h2>
-      <ul>
-        <li><strong>Suspected urethral trauma</strong> (blood at meatus).</li>
-        <li>Known <strong>urethral stricture</strong> or obstruction.</li>
-        <li>Recent <strong>prostate or bladder surgery</strong>.</li>
-        <li>Active <strong>urinary tract infection</strong> (relative).</li>
-        <li><strong>Allergy</strong> to latex or catheter materials.</li>
-        <li>Patient <strong>refusal</strong> or inability to consent.</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- CONDITIONS THAT REQUIRE CATHETERIZATION -->
-  <div class="card" style="margin-bottom:1.5rem;">
-    <h2>🩻 Conditions Often Requiring Catheterization</h2>
-    <ul style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem;">
-      <li>Spinal cord injury (neurogenic bladder)</li>
-      <li>Acute kidney injury (strict I&O)</li>
-      <li>Congestive heart failure (fluid balance)</li>
-      <li>Post-operative urinary retention</li>
-      <li>Benign prostatic hyperplasia (BPH)</li>
-      <li>Stroke with incontinence</li>
-      <li>Severe burns (fluid management)</li>
-      <li>Multiple sclerosis</li>
-    </ul>
-  </div>
-
-  <!-- TYPES OF CATHETERS & WHEN TO CHANGE -->
-  <div class="card-grid">
-    <div class="card types">
-      <h2>📚 Types of Catheters</h2>
-      <ul>
-        <li><strong>Indwelling (Foley) catheter</strong> – balloon retained, continuous drainage.</li>
-        <li><strong>Straight (intermittent) catheter</strong> – drain and remove immediately.</li>
-        <li><strong>External (condom) catheter</strong> – male only, sheath over penis.</li>
-        <li><strong>Suprapubic catheter</strong> – surgically placed through abdomen.</li>
-        <li><strong>Coudé catheter</strong> – curved tip for enlarged prostate.</li>
-      </ul>
-    </div>
-    <div class="card types">
-      <h2>⏰ When to Change / Replace</h2>
-      <ul>
-        <li>Per facility policy (usually every 2-4 weeks).</li>
-        <li>If blockage, leaking, or encrustation occurs.</li>
-        <li>Signs of infection (cloudy urine, odor, fever).</li>
-        <li>After accidental dislodgement or balloon rupture.</li>
-        <li><strong>CNA role:</strong> Report changes, never change independently.</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- FLUID INTAKE & OUTPUT CHARTING -->
-  <div class="card charting">
-    <h2>📊 Fluid Intake & Output (I&O) Charting</h2>
-    <p style="margin-bottom:0.8rem;"><strong>Why it matters:</strong> Monitors kidney function, fluid balance, helps diagnose dehydration/overload, guides treatment in heart failure, renal disease, and critical care.</p>
-    <table class="chart-table">
-      <thead><tr><th>Intake (mL)</th><th>Output (mL)</th><th>Notes</th></tr></thead>
-      <tbody>
-        <tr><td>Oral fluids (water, juice)</td><td>Urine (catheter bag)</td><td>Record every shift</td></tr>
-        <tr><td>IV fluids</td><td>Emesis / diarrhea</td><td>Note color, clarity</td></tr>
-        <tr><td>Tube feedings</td><td>Drainage (JP, NG)</td><td>Report oliguria <30mL/hr</td></tr>
-        <tr><td>Ice chips (half volume)</td><td>Diaphoresis estimate</td><td>Weigh diapers if needed</td></tr>
-      </tbody>
-    </table>
-    <p style="margin-top:0.8rem;"><strong>CNA responsibility:</strong> Accurately measure and document all intake and output. Empty catheter bag at end of shift, record amount, note characteristics.</p>
-  </div>
-
-  <!-- PROCEDURE STEPS -->
-  <div class="card procedure">
-    <h2>🛁 Catheterization Procedure (CNA assist role)</h2>
-    <div class="procedure-steps">
-      <div class="step"><div class="step-num">1</div><p><strong>Verify order & identify patient.</strong> Gather sterile kit, appropriate catheter size, drainage bag.</p></div>
-      <div class="step"><div class="step-num">2</div><p><strong>Hand hygiene & sterile gloves.</strong> Nurse performs sterile insertion; CNA assists with positioning, lighting, supplies.</p></div>
-      <div class="step"><div class="step-num">3</div><p><strong>Positioning:</strong> <strong>Female</strong> – dorsal recumbent (knees bent, legs apart). <strong>Male</strong> – supine with legs slightly apart.</p></div>
-      <div class="step"><div class="step-num">4</div><p><strong>Cleanse urethral area</strong> with antiseptic solution. Female: separate labia. Male: retract foreskin if present.</p></div>
-      <div class="step"><div class="step-num">5</div><p><strong>Lubricate catheter</strong> (sterile lubricant). Insert gently until urine flows, then advance slightly more before inflating balloon.</p></div>
-      <div class="step"><div class="step-num">6</div><p><strong>Secure catheter</strong> to thigh (female) or lower abdomen (male) to prevent traction. Keep drainage bag below bladder.</p></div>
-      <div class="step"><div class="step-num">7</div><p><strong>Document:</strong> time, size, balloon volume, urine characteristics, patient tolerance.</p></div>
-    </div>
-  </div>
-
-  <!-- URINE SPECIMEN COLLECTION -->
-  <div class="card procedure" style="margin-top:1rem;">
-    <h2>🧪 Urine Sample Collection (from catheter)</h2>
-    <div class="procedure-steps">
-      <div class="step"><div class="step-num">1</div><p><strong>Clamp tubing</strong> below sampling port for 10-15 minutes (if no urine in tubing).</p></div>
-      <div class="step"><div class="step-num">2</div><p><strong>Hand hygiene & gloves.</strong> Clean sampling port with alcohol swab vigorously.</p></div>
-      <div class="step"><div class="step-num">3</div><p><strong>Use sterile syringe</strong> to aspirate urine from port. <strong>Never collect from drainage bag.</strong></p></div>
-      <div class="step"><div class="step-num">4</div><p><strong>Transfer to sterile specimen container.</strong> Label immediately at bedside.</p></div>
-      <div class="step"><div class="step-num">5</div><p><strong>Unclamp tubing,</strong> send to lab within 30 min or refrigerate.</p></div>
-    </div>
-  </div>
-
-  <!-- VIDEO SECTION -->
-  <div class="card video-card" style="margin-top:1.5rem;">
-    <h2>🎥 Watch Demonstrations</h2>
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top:0.8rem;">
-      <div>
-        <p style="font-weight:700; margin-bottom:0.4rem;">📌 Catheterization (Male & Female)</p>
-        <div class="video-wrapper">
-          <iframe src="https://www.youtube.com/embed/zznXUZSf-BM" title="Catheterization procedure demonstration" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <!-- ==================== CORE CONCEPTS ==================== -->
+        <div class="section">
+            <div class="section-header">🧠 Core Concepts to Remember</div>
+            <div class="section-body">
+                <ul style="padding-left: 1.5rem; color: var(--text-light);">
+                    <li><strong>Development is a continuous, orderly process</strong> from head-to-toe (cephalocaudal) and center-outward (proximodistal).</li>
+                    <li><strong>There's a wide range of normal.</strong> Milestones are median ages; some children achieve them earlier or later.</li>
+                    <li><strong>"Red flags" are more important than a single missed milestone.</strong> Look for loss of skills, persistent asymmetry, or multiple domain delays.</li>
+                    <li><strong>Growth is assessed using standardized charts</strong> (WHO for 0-2 yrs, CDC/NCHS for 2-18 yrs), tracking weight, length/height, and head circumference (until 2 yrs).</li>
+                </ul>
+            </div>
         </div>
-      </div>
-      <div>
-        <p style="font-weight:700; margin-bottom:0.4rem;">🧪 Urine sample from catheter</p>
-        <div class="video-wrapper">
-          <iframe src="https://www.youtube.com/embed/YfYWB5r_qrc" title="Urine specimen collection demonstration" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+        <!-- ==================== 1. FIRST YEAR OF LIFE ==================== -->
+        <div class="section">
+            <div class="section-header">1. The First Year of Life (Infancy) — 0 to 12 Months</div>
+            <div class="section-body">
+                <p>This is a period of the <strong>most rapid growth</strong> and dramatic developmental change.</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Age</th>
+                            <th>Gross Motor</th>
+                            <th>Fine Motor / Vision</th>
+                            <th>Language & Hearing</th>
+                            <th>Personal-Social</th>
+                            <th>🚩 Red Flags</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="age-cell">Newborn<br>(0-4 wks)</td>
+                            <td>Flexed posture, head lag on pull-to-sit, primitive reflexes (Moro, grasp, rooting)</td>
+                            <td>Fixes and follows face/light briefly, hands fisted</td>
+                            <td>Startles to loud sounds, quietens to voice, cries</td>
+                            <td>Prefers human face, responds to parent's smell/touch</td>
+                            <td class="red-flags"><strong>Red Flags:</strong> No response to sound, poor suck/feeding, persistent hypotonia</td>
+                        </tr>
+                        <tr>
+                            <td class="age-cell">2 Months</td>
+                            <td>Lifts head 45° in prone, head control improving</td>
+                            <td>Follows object past midline, regards hands briefly</td>
+                            <td>Coos, gurgles, turns head to voice</td>
+                            <td><strong>Social smile emerges</strong> (crucial milestone), recognizes parents</td>
+                            <td class="red-flags"><strong>Red Flags:</strong> No social smile, doesn't follow objects with eyes, floppy or stiff</td>
+                        </tr>
+                        <tr>
+                            <td class="age-cell">4 Months</td>
+                            <td>Rolls prone to supine, lifts head 90° in prone, bears weight on legs when held standing</td>
+                            <td>Reaches and grasps objects (palmar grasp), brings hands to midline, shakes rattle</td>
+                            <td>Laughs, squeals, turns to voice, responds to tone of voice</td>
+                            <td>Enjoys play, smiles spontaneously</td>
+                            <td class="red-flags"><strong>Red Flags:</strong> Doesn't reach for objects, persistent hand fisting, no head control</td>
+                        </tr>
+                        <tr>
+                            <td class="age-cell">6 Months</td>
+                            <td>Rolls both ways, sits with support (tripod), bounces when held standing</td>
+                            <td>Transfers object hand-to-hand, raking grasp, mouthing objects</td>
+                            <td>Babbles (single consonants: "ba," "da"), responds to name</td>
+                            <td>Recognizes strangers, shows pleasure/displeasure</td>
+                            <td class="red-flags"><strong>Red Flags:</strong> Head lag on pull-to-sit, not babbling, stiff or floppy limbs, no interest in reaching</td>
+                        </tr>
+                        <tr>
+                            <td class="age-cell">9 Months</td>
+                            <td>Sits steadily without support, gets into sitting position, crawls, pulls to stand</td>
+                            <td><strong>Pincer grasp emerging</strong> (uses thumb and index finger), bangs two cubes together</td>
+                            <td>Says "mama" / "dada" (non-specific), imitates sounds, understands "no"</td>
+                            <td><strong>Stranger anxiety peaks</strong>, enjoys peek-a-boo, separation anxiety emerges</td>
+                            <td class="red-flags"><strong>Red Flags:</strong> Not sitting independently, not bearing weight on legs, no babbling</td>
+                        </tr>
+                        <tr>
+                            <td class="age-cell">12 Months</td>
+                            <td><strong>Walks with one hand held, stands alone momentarily</strong></td>
+                            <td><strong>Mature pincer grasp</strong>, puts objects in/out of container, voluntary release, <strong>points</strong></td>
+                            <td><strong>Says 1-2 words with meaning</strong> ("mama" specific), follows 1-step command with gesture</td>
+                            <td>Waves bye-bye, plays pat-a-cake, drinks from cup, indicates wants</td>
+                            <td class="red-flags"><strong>Red Flags:</strong> Not crawling or pulling to stand, no pincer grasp, no words, no pointing, not waving</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="guidance">
+                    <strong>🩺 Anticipatory Guidance (0-12m):</strong> "Back to Sleep" for SIDS prevention, no cow's milk/honey until 1 year, introduce solids around 6 months (iron-rich first), no screen time, ensure vaccines are on schedule.
+                </div>
+            </div>
         </div>
-      </div>
+
+        <!-- ==================== 2. TODDLER YEARS ==================== -->
+        <div class="section">
+            <div class="section-header">2. Toddler Years (1-3 Years) — The "Terrible Twos"</div>
+            <div class="section-body">
+                <p>Growth slows, language and motor skills explode. <strong>Striving for autonomy.</strong></p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Age</th>
+                            <th>Gross Motor</th>
+                            <th>Fine Motor</th>
+                            <th>Language</th>
+                            <th>Personal-Social</th>
+                            <th>🚩 Red Flags</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="age-cell">15 Months</td>
+                            <td>Walks well independently, stoops to pick up toy, crawls upstairs</td>
+                            <td>Builds tower of 2 blocks, scribbles spontaneously, uses spoon turning over</td>
+                            <td>Says 3-5 words, follows 1-step command without gesture</td>
+                            <td>Points to body parts, begins using open cup, helps in housework</td>
+                            <td class="red-flags"><strong>Red Flags:</strong> Not walking independently, no words, doesn't point to show interest</td>
+                        </tr>
+                        <tr>
+                            <td class="age-cell">18 Months</td>
+                            <td>Runs stiffly, walks up stairs with hand held, throws ball while standing</td>
+                            <td>Builds tower of 4 blocks, scribbles, turns 2-3 pages at a time</td>
+                            <td><strong>Says 10+ words</strong>, points to 1 body part, jargon with real words</td>
+                            <td>Imitates housework, plays in company of others (parallel play), removes socks/shoes</td>
+                            <td class="red-flags"><strong>Red Flags:</strong> Not walking by 18 months, less than 6 words, not pointing to body parts, no pretend play</td>
+                        </tr>
+                        <tr>
+                            <td class="age-cell">2 Years</td>
+                            <td>Runs well, walks up/down stairs 2 feet per step, kicks ball, jumps with both feet leaving floor</td>
+                            <td>Builds tower of 6 blocks, imitates vertical stroke, turns single page, opens door</td>
+                            <td><strong>2-word sentences</strong> ("want milk"), 50+ word vocabulary, 50% intelligible to strangers, follows 2-step commands</td>
+                            <td>Parallel play, begins toilet training, puts on simple clothes, spoon-feeds well</td>
+                            <td class="red-flags"><strong>Red Flags:</strong> No 2-word phrases, not imitating actions/words, doesn't follow simple instructions</td>
+                        </tr>
+                        <tr>
+                            <td class="age-cell">2.5 Years</td>
+                            <td>Jumps in place, stands on tiptoes</td>
+                            <td>Holds crayon with thumb and fingers (not fist)</td>
+                            <td>Uses pronouns (I, me, you), knows own name</td>
+                            <td>Tantrums are common, struggles for autonomy ("No!")</td>
+                            <td class="red-flags">—</td>
+                        </tr>
+                        <tr>
+                            <td class="age-cell">3 Years</td>
+                            <td>Rides tricycle, walks up stairs alternating feet, stands on one foot briefly</td>
+                            <td>Copies a circle, builds tower of 9 blocks, uses scissors to snip, unbuttons buttons</td>
+                            <td><strong>3-word sentences</strong>, 75% intelligible, asks "what," "why" questions, gives full name, knows age/gender</td>
+                            <td><strong>Cooperative play, shares, takes turns</strong>, puts on shoes (not tying), toilet trained during day</td>
+                            <td class="red-flags"><strong>Red Flags:</strong> Falls frequently, unclear speech to family, no 3-word sentences, not engaging in pretend play, constant drooling</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="guidance">
+                    <strong>🩺 Anticipatory Guidance (1-3y):</strong> Switch to whole milk at 1 year, introduce a cup, set routines, positive discipline (time-outs), toilet training readiness signs, poison-proof the home, rear-facing car seat until age 2+.
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 3. PRESCHOOL YEARS ==================== -->
+        <div class="section">
+            <div class="section-header">3. Preschool Years (3-5 Years)</div>
+            <div class="section-body">
+                <p>Refining skills, mastering language, <strong>magical thinking</strong>, and developing narrative skills.</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Age</th>
+                            <th>Gross Motor</th>
+                            <th>Fine Motor / Vision</th>
+                            <th>Language</th>
+                            <th>Personal-Social</th>
+                            <th>🚩 Red Flags</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="age-cell">4 Years</td>
+                            <td>Hops on one foot, goes down stairs alternating feet, catches bounced ball</td>
+                            <td>Copies a square (4.5y), draws a person with 3 parts, uses child scissors to cut on a line</td>
+                            <td>Tells stories, uses past tense, 100% intelligible, asks endless questions</td>
+                            <td><strong>Imaginative/fantasy play</strong>, plays board games, dresses with little help, separates from parents easily</td>
+                            <td class="red-flags"><strong>Red Flags:</strong> Cannot jump in place, cannot copy a circle, cannot grasp crayon with tripod grip, unclear speech, not using "me" and "you" correctly, unable to state own name</td>
+                        </tr>
+                        <tr>
+                            <td class="age-cell">5 Years</td>
+                            <td>Skips, walks heel-to-toe, stands on one foot for 10s, somersaults</td>
+                            <td>Copies a triangle, prints some letters, draws a person with 6+ parts, uses a fork and knife</td>
+                            <td>Fluent speech, uses future tense, understands opposites, counts to 10, can name 4 colors</td>
+                            <td><strong>Follows rules</strong>, wants to please friends, plays with group, dresses and undresses independently (except ties)</td>
+                            <td class="red-flags"><strong>Red Flags:</strong> Not able to follow a 3-part command, unable to share/take turns, no interest in pretend play, miserable at separation</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="guidance">
+                    <strong>🩺 Anticipatory Guidance (3-5y):</strong> Encourage reading, limit screen time (1h/day of high-quality programming), teach pedestrian safety, forward-facing car seat with harness, discuss body parts/privacy (teach about "tricky people" and body safety), promote healthy eating habits.
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 4. SCHOOL AGE ==================== -->
+        <div class="section">
+            <div class="section-header">4. School Age (6-12 Years) — "Latency Period"</div>
+            <div class="section-body">
+                <p>World expands to school and peers. Concrete operations develop. <strong>Industry vs. Inferiority</strong> (Erikson).</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Age</th>
+                            <th>Gross / Fine Motor</th>
+                            <th>Language / Cognitive</th>
+                            <th>Personal-Social</th>
+                            <th>🚩 Red Flags</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="age-cell">6-7 Years</td>
+                            <td>Rides bicycle, improved coordination for sports, learns to print well, ties shoelaces</td>
+                            <td><strong>Learning to read/write</strong>, understands time, knows right from left</td>
+                            <td>Prefers same-sex peers, plays team sports, needs to be "right," modesty develops</td>
+                            <td class="red-flags"><strong>Red Flags:</strong> Not learning to read simple words, can't follow school routines, no friends, persistent enuresis/encopresis</td>
+                        </tr>
+                        <tr>
+                            <td class="age-cell">8-9 Years</td>
+                            <td>Smooth motor skills, improved handwriting, uses tools (hammer, screwdriver)</td>
+                            <td>Thinks logically about concrete objects, understands cause/effect, collects things, can write short stories</td>
+                            <td>Develops closer friendships, "best friends," clubs and gangs, aware of body image</td>
+                            <td class="red-flags"><strong>Red Flags:</strong> Falling behind academically, isolated, bullying or being bullied, early puberty signs (&lt;9y in boys, &lt;8y in girls)</td>
+                        </tr>
+                        <tr>
+                            <td class="age-cell">10-12 Years</td>
+                            <td>Puberty begins (girls: breast buds ~10y; boys: testicular enlargement ~11y)</td>
+                            <td>Abstract thought begins, moral reasoning, understands consequences, reads for pleasure</td>
+                            <td>Peer group becomes paramount, challenges authority, strong opinions, mood swings begin, crushes</td>
+                            <td class="red-flags"><strong>Red Flags:</strong> School failure, extreme peer pressure issues, conduct problems (stealing, fighting), signs of anxiety/depression</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="guidance">
+                    <strong>🩺 Anticipatory Guidance (6-12y):</strong> Booster seat until 4'9" (57") and seatbelt fits properly, helmet use, stranger safety and online safety, discuss puberty changes <em>before</em> they happen (puberty education around 8-9 years), emphasize balanced nutrition and physical activity (screen time vs. green time).
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 5. ADOLESCENCE ==================== -->
+        <div class="section">
+            <div class="section-header">5. Adolescence (13-18 Years)</div>
+            <div class="section-body">
+                <p>Puberty, abstract thought (formal operations), identity formation. A <strong>second period of rapid growth</strong>. Key focus is on Stages of Psychosocial & Sexual Maturity (Tanner Stages).</p>
+
+                <div class="adolescent-block">
+                    <!-- Early Adolescence -->
+                    <div class="adolescent-stage">
+                        <h4>🔹 Early Adolescence (11-14 years)</h4>
+                        <ul>
+                            <li><strong>Physical:</strong> Pubertal growth spurt, Tanner Stage 2-3. Preoccupied with body changes.</li>
+                            <li><strong>Cognitive:</strong> Concrete thinking still present, but abstract thinking emerging. Egocentrism returns ("imaginary audience," "personal fable").</li>
+                            <li><strong>Social:</strong> Intense peer group conformity, struggles for independence from parents, same-sex friendships still common. Moodiness and risk-taking begin.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Middle Adolescence -->
+                    <div class="adolescent-stage">
+                        <h4>🔹 Middle Adolescence (15-17 years)</h4>
+                        <ul>
+                            <li><strong>Physical:</strong> Puberty largely complete, Tanner Stage 4-5. Body image issues may peak.</li>
+                            <li><strong>Cognitive:</strong> Abstract reasoning established. Able to think about the future, question critically.</li>
+                            <li><strong>Social:</strong> Dating, romantic relationships, intense feelings, experimentation with identity (clothes, music, beliefs). Conflict with parents peaks over control issues.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Late Adolescence -->
+                    <div class="adolescent-stage">
+                        <h4>🔹 Late Adolescence (18-19+ years)</h4>
+                        <ul>
+                            <li><strong>Physical:</strong> Adult body habitus.</li>
+                            <li><strong>Cognitive:</strong> Future-oriented, abstract thought fully mature. Compromise and self-limitation possible.</li>
+                            <li><strong>Social:</strong> <strong>Identity vs. Role Confusion (Erikson) solidified.</strong> More stable relationships, intimacy develops, vocational/career goals clear, personal moral code.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Adolescent Red Flags Table -->
+                <div style="margin-top: 1.5rem;">
+                    <table style="min-width: 600px;">
+                        <thead>
+                            <tr>
+                                <th style="background: #dc2626;">🚩 Red Flags (Adolescence)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="red-flags" style="border-left: none; font-size: 0.9rem;">
+                                    <ul style="margin: 0; padding-left: 1.2rem; columns: 2; column-gap: 2rem;">
+                                        <li>Absence of any puberty signs by 13 in girls (no breast buds), or by 14 in boys (no testicular enlargement)</li>
+                                        <li>School failure/dropout</li>
+                                        <li>Signs of depression, self-harm, suicidal ideation</li>
+                                        <li>Significant weight loss/eating disorder signs</li>
+                                        <li>Substance abuse</li>
+                                        <li>Antisocial behavior, running away</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="guidance" style="margin-top: 1rem;">
+                    <strong>🩺 Anticipatory Guidance (13-18y):</strong> Confidential care using the <strong>HEADSSS</strong> psychosocial interview framework (Home, Education/Employment, Activities, Drugs, Sexuality, Suicide/Depression, Safety). Discuss safe driving, consent, contraception/STIs, healthy relationships, body image, sleep hygiene, and gradual transition to adult care.
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== TAKEAWAY ==================== -->
+        <div class="section">
+            <div class="section-header">💡 Crucial Takeaway</div>
+            <div class="section-body">
+                <p style="font-size: 1rem; margin-bottom: 0;">
+                    <strong>Always listen to parental concern.</strong> A parent's worry about development, even if the milestones are normal on paper, warrants a careful evaluation. Serial assessments are key, and a single snapshot is less powerful than a trajectory. <strong>If in doubt, refer for formal developmental assessment.</strong>
+                </p>
+            </div>
+        </div>
+
+        <!-- ==================== REVISION MCQs ==================== -->
+        <div class="section">
+            <div class="section-header mcq-section-header">📝 Revision MCQs — Test Your Knowledge (30 Questions)</div>
+            <div class="section-body" id="mcq-container">
+                <div class="mcq-intro">
+                    <div class="score-box">
+                        <div class="score-number" id="score-display">0/30</div>
+                        <div class="score-label">Your Score</div>
+                    </div>
+                    <div style="display: flex; gap: 0.8rem; flex-wrap: wrap;">
+                        <button class="btn btn-show-answers" onclick="showAllAnswers()">🔑 Reveal All Answers</button>
+                        <button class="btn btn-reset" onclick="resetQuiz()">🔄 Reset Quiz</button>
+                    </div>
+                </div>
+                <p style="font-style: normal; color: #475569; margin-bottom: 1.5rem;">
+                    Select one answer per question. Click on any option to see immediate feedback. Correct answers turn <span style="color:#166534;font-weight:600;">green</span>, wrong answers turn <span style="color:#991b1b;font-weight:600;">red</span>.
+                </p>
+
+                <div id="questions-wrapper">
+                    <!-- Questions are injected by JavaScript -->
+                </div>
+            </div>
+        </div>
+
     </div>
-  </div>
 
-  <!-- COMMUNICATION SKILLS -->
-  <div class="card communication" style="margin-top:1.5rem;">
-    <h2>🗣️ Communication Skills & Therapeutic Approach</h2>
-    <div class="comm-box">
-      <p style="font-weight:600; margin-bottom:0.8rem;">✨ <strong>Before, during, and after catheter care – use clear, respectful language.</strong></p>
-      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
-        <span class="comm-phrase">"I'm going to help with your catheter care. I'll keep you covered."</span>
-        <span class="comm-phrase">"You may feel some pressure or a cool sensation."</span>
-        <span class="comm-phrase">"Please let me know if anything feels uncomfortable."</span>
-        <span class="comm-phrase">"We need a urine sample from the catheter; it won't hurt."</span>
-        <span class="comm-phrase">"I'll clean the port first to keep everything sterile."</span>
-        <span class="comm-phrase">"Thank you for your patience, we're almost done."</span>
-      </div>
-      <ul style="margin-top:1.2rem; list-style-type:none;">
-        <li style="padding-left:1.4rem;">💬 <strong>Privacy & dignity</strong> – always drape patient, expose only necessary area.</li>
-        <li style="padding-left:1.4rem;">💬 <strong>Explain steps</strong> in simple terms before touching patient.</li>
-        <li style="padding-left:1.4rem;">💬 <strong>Active listening</strong> – acknowledge anxiety, especially with first-time catheterization.</li>
-        <li style="padding-left:1.4rem;">💬 <strong>Report promptly</strong> – tell nurse if patient reports burning, pain, or urgency.</li>
-      </ul>
-    </div>
-  </div>
+    <script>
+        const quizData = [
+            // --- Infancy (Q1-Q8) ---
+            {
+                id: 1,
+                question: "At what age does the social smile typically emerge?",
+                options: ["At birth", "2 weeks", "2 months", "6 months"],
+                correct: 2,
+                explanation: "The social smile is a crucial developmental milestone that emerges around 2 months of age. It indicates intact vision, cognition, and social engagement."
+            },
+            {
+                id: 2,
+                question: "A 4-month-old infant is brought for a well-child check. Which milestone would be most concerning if absent?",
+                options: ["Rolling from supine to prone", "Sitting without support", "Head control and reaching for objects", "Stranger anxiety"],
+                correct: 2,
+                explanation: "By 4 months, an infant should have good head control and reach for objects. Not reaching and persistent head lag are red flags. Sitting without support is a 6-9 month milestone, and rolling supine-to-prone occurs closer to 5-6 months."
+            },
+            {
+                id: 3,
+                question: "A 9-month-old infant is NOT sitting independently. Which of the following is the most appropriate next step?",
+                options: ["Reassure parents this is normal", "Schedule a follow-up in 3 months", "Refer for developmental evaluation", "Order an MRI of the brain"],
+                correct: 2,
+                explanation: "Not sitting independently by 9 months is a significant red flag and warrants prompt referral for formal developmental assessment rather than watchful waiting."
+            },
+            {
+                id: 4,
+                question: "A 12-month-old child should be able to do all of the following EXCEPT:",
+                options: ["Walk independently", "Use a mature pincer grasp", "Say 1-2 words with meaning", "Wave bye-bye"],
+                correct: 0,
+                explanation: "At 12 months, a child walks with one hand held or stands alone momentarily. Independent walking typically develops between 12-15 months. The pincer grasp, 1-2 meaningful words, and waving bye-bye are all expected at 12 months."
+            },
+            {
+                id: 5,
+                question: "Which reflex should have integrated (disappeared) by 4 months of age?",
+                options: ["Rooting reflex", "Babinski reflex", "Deep tendon reflexes", "Pupillary light reflex"],
+                correct: 0,
+                explanation: "The rooting reflex is a primitive reflex that typically integrates by 3-4 months. The Babinski reflex persists until about 12 months. Deep tendon and pupillary light reflexes are permanent."
+            },
+            {
+                id: 6,
+                question: "At what age should an infant first transfer an object from one hand to another?",
+                options: ["2 months", "4 months", "6 months", "9 months"],
+                correct: 2,
+                explanation: "Hand-to-hand transfer is a 6-month milestone. At 4 months, the infant reaches and grasps with a palmar grasp. The pincer grasp emerges at 9 months and matures at 12 months."
+            },
+            {
+                id: 7,
+                question: "A mother reports her 6-month-old has started to cry when strangers approach. This behavior is:",
+                options: ["A red flag for autism", "A normal developmental phenomenon (stranger anxiety) that begins around 6 months", "Separation anxiety which peaks at 12 months", "A sign of poor attachment"],
+                correct: 1,
+                explanation: "Stranger recognition and mild wariness begins around 6 months. Stranger anxiety peaks at 9 months. This is a normal social-emotional milestone, not a red flag."
+            },
+            {
+                id: 8,
+                question: "Regarding anticipatory guidance for a 2-month-old, which advice is most critical for SIDS prevention?",
+                options: ["Side sleeping position", "'Back to Sleep' — supine sleeping position", "Co-sleeping in the same bed", "Using a soft mattress"],
+                correct: 1,
+                explanation: "The 'Back to Sleep' campaign recommends supine sleeping position to reduce SIDS risk. Prone or side sleeping, co-sleeping, and soft bedding all increase the risk."
+            },
 
-  <!-- INTERACTIVE QUIZ (10 questions) -->
-  <div class="quiz-section">
-    <h2>📝 Knowledge Check (10 Questions)</h2>
-    <p style="margin-bottom:1.2rem; color:#2d4b20;">Select an answer for each question. You'll see immediate feedback.</p>
-    <div id="quizContainer"></div>
-    <button class="reset-btn" id="resetQuizBtn">🔄 Reset Quiz</button>
-    <p style="margin-top:0.8rem; font-size:0.9rem; color:#4a6040;" id="scoreDisplay"></p>
-  </div>
+            // --- Toddler (Q9-Q15) ---
+            {
+                id: 9,
+                question: "A 15-month-old is brought for a check-up. All of the following are expected milestones EXCEPT:",
+                options: ["Walks independently", "Says 3-5 words", "Builds a tower of 6 blocks", "Points to body parts"],
+                correct: 2,
+                explanation: "A 15-month-old builds a tower of 2 blocks. A tower of 6 blocks is a 2-year milestone. Independent walking, 3-5 words, and pointing to body parts are all expected at 15 months."
+            },
+            {
+                id: 10,
+                question: "What is the minimum number of words a child should say by 18 months to be considered within the normal range?",
+                options: ["3-5 words", "10+ words", "50+ words", "2-word sentences"],
+                correct: 1,
+                explanation: "By 18 months, a child should have at least 10 words. Less than 6 words at 18 months is a red flag. 50+ words and 2-word sentences are 2-year milestones."
+            },
+            {
+                id: 11,
+                question: "A 2-year-old child is brought by parents who are concerned about speech. The child says 'mama,' 'dada,' 'ball,' and 'juice' but no word combinations. What is your assessment?",
+                options: ["This is normal for age", "This is a significant delay — refer immediately", "This is mildly delayed — reassess at 3 years", "This is normal if the child is bilingual"],
+                correct: 1,
+                explanation: "At 2 years, a child should use 2-word phrases. Having only 4 single words falls below the expected 50+ word vocabulary and is a significant red flag requiring prompt referral."
+            },
+            {
+                id: 12,
+                question: "Parallel play is characteristic of which age group?",
+                options: ["9-12 months", "12-18 months", "2 years", "4 years"],
+                correct: 2,
+                explanation: "Parallel play (playing alongside but not with other children) is typical for 2-year-olds. Cooperative play emerges around 3-4 years."
+            },
+            {
+                id: 13,
+                question: "A 3-year-old should be able to do all of the following EXCEPT:",
+                options: ["Ride a tricycle", "Copy a circle", "Tie shoelaces", "Use 3-word sentences"],
+                correct: 2,
+                explanation: "Tying shoelaces is a 5-6 year skill. Riding a tricycle, copying a circle, and using 3-word sentences are all expected 3-year-old milestones."
+            },
+            {
+                id: 14,
+                question: "What is the most common cause of 'toilet training readiness' in a toddler?",
+                options: ["Ability to walk independently", "Staying dry for 2 hours and showing interest", "Reaching 2 years of age", "Ability to verbalize toileting needs"],
+                correct: 1,
+                explanation: "Toilet training readiness signs include staying dry for at least 2 hours, showing interest in the toilet, ability to follow simple instructions, and discomfort with wet diapers. Age alone is not an indicator."
+            },
+            {
+                id: 15,
+                question: "A 2.5-year-old frequently says 'No!' and has temper tantrums. This behavior represents:",
+                options: ["Oppositional defiant disorder", "Normal autonomy development (Erikson's Autonomy vs. Shame/Doubt)", "Poor parenting", "Speech delay frustration"],
+                correct: 1,
+                explanation: "This is classic 'Terrible Twos' behavior corresponding to Erikson's stage of Autonomy vs. Shame/Doubt. Striving for independence is normal and healthy at this age."
+            },
 
-  <hr>
-  <div class="footer-note">
-    <span style="font-size:1.8rem;">📘</span> 
-    <span><strong>Remember:</strong> CNAs assist with catheter care and specimen collection under nurse delegation. Never insert or change a catheter independently. Maintain sterile technique, document I&O accurately, and report abnormalities immediately.</span>
-  </div>
-</div>
+            // --- Preschool (Q16-Q20) ---
+            {
+                id: 16,
+                question: "A 4-year-old child draws a person with a head and two legs but no body or arms. This drawing is:",
+                options: ["A red flag for cognitive delay", "Normal for age (3 parts expected)", "Advanced for age", "A sign of poor fine motor skills"],
+                correct: 1,
+                explanation: "At 4 years, a child is expected to draw a person with 3 parts. A head with two legs counts as 3 parts and is age-appropriate. By 5 years, 6+ parts are expected."
+            },
+            {
+                id: 17,
+                question: "At what age can a child typically copy a square?",
+                options: ["3 years", "4 years", "5 years", "6 years"],
+                correct: 1,
+                explanation: "Copying a square is a 4-4.5 year visual-motor milestone. At 3 years, a child copies a circle; at 5 years, a triangle; and at 6 years, a diamond."
+            },
+            {
+                id: 18,
+                question: "Magical thinking and fantasy play are most characteristic of which age?",
+                options: ["2 years", "3 years", "4 years", "8 years"],
+                correct: 2,
+                explanation: "Magical thinking peaks during preschool years, particularly around 4 years. Children believe in imaginary friends, monsters, and that their thoughts can cause events. This is a normal part of cognitive development."
+            },
+            {
+                id: 19,
+                question: "A 5-year-old child is unable to name any colors. This is:",
+                options: ["Normal — color naming develops at 6 years", "A potential red flag — most 5-year-olds can name 4 colors", "Normal if the child is male", "A sign of color blindness only"],
+                correct: 1,
+                explanation: "By 5 years, a child should be able to name at least 4 colors. Inability to do so, combined with other delays, may warrant further evaluation."
+            },
+            {
+                id: 20,
+                question: "Which gross motor milestone is expected at age 5?",
+                options: ["Hops on one foot", "Rides a tricycle", "Skips", "Walks upstairs alternating feet"],
+                correct: 2,
+                explanation: "Skipping is a 5-year-old milestone. Hopping on one foot and walking upstairs alternating feet are 4-year milestones. Riding a tricycle is a 3-year milestone."
+            },
 
-<script>
-  (function() {
-    // ----- QUIZ DATA (10 questions) -----
-    const quizData = [
-      { question: "1. Which of the following is a common indication for urinary catheterization?", options: ["Routine convenience", "Urinary retention", "Mild dehydration", "Patient request"], correct: 1, explanation: "Urinary retention (inability to void) is a valid medical indication for catheterization." },
-      { question: "2. What is an absolute contraindication for catheter insertion?", options: ["Fever", "Suspected urethral trauma", "Frequent urination", "Diabetes"], correct: 1, explanation: "Blood at the urethral meatus suggests trauma; catheterization could worsen injury." },
-      { question: "3. Which condition often requires an indwelling catheter for accurate output monitoring?", options: ["Common cold", "Acute kidney injury", "Mild headache", "Arthritis"], correct: 1, explanation: "Acute kidney injury requires strict intake and output monitoring to assess renal function." },
-      { question: "4. Which type of catheter is designed with a curved tip for enlarged prostate?", options: ["Foley catheter", "Straight catheter", "Coudé catheter", "External catheter"], correct: 2, explanation: "The Coudé catheter has a curved tip to navigate around an enlarged prostate." },
-      { question: "5. When collecting a urine specimen from an indwelling catheter, where should you obtain the sample?", options: ["From the drainage bag", "From the sampling port using sterile technique", "By disconnecting the catheter", "From the bedside commode"], correct: 1, explanation: "Always use the needleless sampling port after cleaning with alcohol. Never use drainage bag urine." },
-      { question: "6. What is the correct positioning for a female patient during catheter insertion?", options: ["Left side-lying (Sims')", "Dorsal recumbent (knees bent, legs apart)", "Prone position", "High Fowler's position"], correct: 1, explanation: "Dorsal recumbent allows proper visualization of the urethral meatus for female catheterization." },
-      { question: "7. Why is accurate intake and output (I&O) charting important?", options: ["It's optional paperwork", "It monitors kidney function and fluid balance", "Only for surgical patients", "To count meals"], correct: 1, explanation: "I&O charting helps detect fluid imbalance, kidney dysfunction, and guides medical treatment." },
-      { question: "8. A CNA notices the catheter tubing is tugging at the patient's thigh. What should the CNA do?", options: ["Ignore it if urine flows", "Re-secure the catheter gently to prevent traction", "Remove the catheter", "Increase fluid intake"], correct: 1, explanation: "Proper securement prevents urethral injury and accidental dislodgement." },
-      { question: "9. How often should a Foley catheter typically be changed per facility policy?", options: ["Every day", "Every 2-4 weeks", "Once a year", "Only when blocked"], correct: 1, explanation: "Most facilities change indwelling catheters every 2-4 weeks to reduce infection risk." },
-      { question: "10. Which statement best demonstrates therapeutic communication before catheter care?", options: ["\"This won't take long, just relax.\"", "\"I'm going to help with your catheter care. I'll keep you covered and explain each step.\"", "\"You need to stay completely still.\"", "\"The nurse will do everything, don't worry.\""], correct: 1, explanation: "Offering privacy, explaining steps, and respecting dignity are essential communication skills." }
-    ];
+            // --- School Age (Q21-Q25) ---
+            {
+                id: 21,
+                question: "According to Erikson, the primary psychosocial crisis of school-age children (6-12 years) is:",
+                options: ["Trust vs. Mistrust", "Autonomy vs. Shame/Doubt", "Initiative vs. Guilt", "Industry vs. Inferiority"],
+                correct: 3,
+                explanation: "Industry vs. Inferiority is the stage for school-age children, where they develop competence through academic and social achievements. Failure leads to feelings of inadequacy."
+            },
+            {
+                id: 22,
+                question: "At what age do the first signs of puberty typically begin in girls (breast buds — thelarche)?",
+                options: ["8 years", "10 years", "12 years", "14 years"],
+                correct: 1,
+                explanation: "Thelarche (breast budding) typically begins around 10 years (range 8-13). Onset before 8 years in girls is considered precocious puberty and is a red flag."
+            },
+            {
+                id: 23,
+                question: "Which of the following is a red flag in a 7-year-old?",
+                options: ["Prefers same-sex friends", "Is learning to read simple words", "Persistent enuresis (bedwetting) during day and night", "Enjoys team sports"],
+                correct: 2,
+                explanation: "Persistent daytime enuresis/encopresis at age 6-7 is a red flag. Nighttime enuresis alone may still be normal. Preferring same-sex peers and learning to read are age-appropriate."
+            },
+            {
+                id: 24,
+                question: "Concrete operational thinking (understanding cause/effect, logical thinking about concrete objects) develops at approximately:",
+                options: ["2-3 years", "4-5 years", "7-11 years", "12+ years"],
+                correct: 2,
+                explanation: "According to Piaget, the Concrete Operational stage occurs from approximately 7-11 years. Abstract/formal operational thinking begins around 12 years."
+            },
+            {
+                id: 25,
+                question: "A 9-year-old boy shows early signs of puberty (pubic hair, testicular enlargement). This is:",
+                options: ["Normal — puberty starts at 9 in boys", "A red flag — precocious puberty is defined as onset <9 years in boys", "Likely due to obesity only", "A normal variant requiring no follow-up"],
+                correct: 1,
+                explanation: "Precocious puberty in boys is defined as testicular enlargement or pubic hair before 9 years. This warrants evaluation by a pediatric endocrinologist."
+            },
 
-    let userAnswers = new Array(quizData.length).fill(null);
-    const quizContainer = document.getElementById('quizContainer');
-    const resetBtn = document.getElementById('resetQuizBtn');
-    const scoreDisplay = document.getElementById('scoreDisplay');
+            // --- Adolescence (Q26-Q30) ---
+            {
+                id: 26,
+                question: "Absence of breast development by age 13 in girls is termed:",
+                options: ["Precocious puberty", "Primary amenorrhea", "Delayed puberty", "Turner syndrome pathognomonic sign"],
+                correct: 2,
+                explanation: "Delayed puberty in girls is defined as no breast development by age 13 or no menarche by age 15-16. While Turner syndrome should be considered, delayed puberty has multiple possible etiologies."
+            },
+            {
+                id: 27,
+                question: "The 'imaginary audience' and 'personal fable' are cognitive phenomena most associated with:",
+                options: ["Preschool years", "Early adolescence", "Late adolescence", "Adulthood"],
+                correct: 1,
+                explanation: "These are features of adolescent egocentrism, described by David Elkind, peaking in early adolescence (11-14 years). The imaginary audience is the belief that everyone is watching you; the personal fable is the belief in one's uniqueness and invulnerability."
+            },
+            {
+                id: 28,
+                question: "The HEADSSS assessment is a psychosocial screening tool used primarily for:",
+                options: ["Infants", "Toddlers", "School-age children", "Adolescents"],
+                correct: 3,
+                explanation: "HEADSSS (Home, Education/Employment, Activities, Drugs, Sexuality, Suicide/Depression, Safety) is a structured psychosocial interview specifically designed for confidential adolescent care."
+            },
+            {
+                id: 29,
+                question: "According to Erikson, the major psychosocial crisis of adolescence is:",
+                options: ["Industry vs. Inferiority", "Identity vs. Role Confusion", "Intimacy vs. Isolation", "Generativity vs. Stagnation"],
+                correct: 1,
+                explanation: "Identity vs. Role Confusion is the central task of adolescence. The adolescent must develop a stable sense of self and personal identity."
+            },
+            {
+                id: 30,
+                question: "A 16-year-old patient requests confidential care. The most appropriate response is:",
+                options: ["Refuse — all care must involve parents", "Provide confidential care for sensitive issues while encouraging parent communication", "Notify parents immediately", "Only provide care with a court order"],
+                correct: 1,
+                explanation: "Best practice in adolescent medicine involves providing confidential care for sensitive issues (sexual health, mental health, substance use) while actively encouraging communication with parents. This respects autonomy while promoting family involvement."
+            }
+        ];
 
-    function renderQuiz() {
-      let html = '';
-      quizData.forEach((q, index) => {
-        html += `<div class="question-block" id="question-${index}">`;
-        html += `<div class="question-text">${q.question}</div><div class="options">`;
-        q.options.forEach((opt, optIndex) => {
-          let btnClass = 'option-btn';
-          if (userAnswers[index] !== null && userAnswers[index] === optIndex) {
-            btnClass += (optIndex === q.correct) ? ' selected-correct' : ' selected-wrong';
-          }
-          html += `<button class="${btnClass}" data-qindex="${index}" data-optindex="${optIndex}">${opt}</button>`;
-        });
-        html += `</div><div class="feedback" id="feedback-${index}">`;
-        if (userAnswers[index] !== null) {
-          html += (userAnswers[index] === q.correct) ? `<span class="correct-feedback">✅ Correct! ${q.explanation}</span>` : `<span class="wrong-feedback">❌ Incorrect. ${q.explanation}</span>`;
+        let userAnswers = {};
+        let score = 0;
+
+        function buildQuiz() {
+            const wrapper = document.getElementById('questions-wrapper');
+            let html = '';
+            quizData.forEach((q, index) => {
+                html += `
+                <div class="question-card" id="q-card-${q.id}">
+                    <div class="question-number">Question ${index + 1} of 30</div>
+                    <div class="question-text">${q.question}</div>
+                    <ul class="options-list">
+                        ${q.options.map((opt, optIndex) => `
+                            <li class="option-item" id="q${q.id}-opt${optIndex}" onclick="selectAnswer(${q.id}, ${optIndex})">
+                                <input type="radio" name="q${q.id}" id="q${q.id}_r${optIndex}" value="${optIndex}">
+                                <label for="q${q.id}_r${optIndex}">${String.fromCharCode(65 + optIndex)}. ${opt}</label>
+                            </li>
+                        `).join('')}
+                    </ul>
+                    <div class="feedback-message" id="feedback-${q.id}"></div>
+                    <div class="explanation-box" id="explanation-${q.id}">
+                        <strong>💡 Explanation:</strong> ${q.explanation}
+                    </div>
+                </div>
+                `;
+            });
+            wrapper.innerHTML = html;
+            updateScoreDisplay();
         }
-        html += `</div></div>`;
-      });
-      quizContainer.innerHTML = html;
-      updateScore();
-      attachQuizEvents();
-    }
 
-    function attachQuizEvents() {
-      document.querySelectorAll('.option-btn').forEach(btn => {
-        btn.addEventListener('click', function(e) {
-          const qIndex = parseInt(this.getAttribute('data-qindex'));
-          const optIndex = parseInt(this.getAttribute('data-optindex'));
-          if (userAnswers[qIndex] !== null) return;
-          userAnswers[qIndex] = optIndex;
-          renderQuiz();
-        });
-      });
-    }
+        function selectAnswer(qId, optIndex) {
+            // Prevent changing answer after selection
+            if (userAnswers[qId] !== undefined) return;
 
-    function updateScore() {
-      let correctCount = 0;
-      userAnswers.forEach((ans, idx) => { if (ans === quizData[idx].correct) correctCount++; });
-      scoreDisplay.textContent = `Score: ${correctCount} / ${quizData.length}`;
-    }
+            const questionData = quizData.find(q => q.id === qId);
+            const correctIndex = questionData.correct;
+            const isCorrect = (optIndex === correctIndex);
 
-    function resetQuiz() {
-      userAnswers = new Array(quizData.length).fill(null);
-      renderQuiz();
-    }
-    resetBtn.addEventListener('click', resetQuiz);
-    renderQuiz();
+            // Store answer
+            userAnswers[qId] = optIndex;
+            if (isCorrect) score++;
 
-    // ----- TEXT-TO-SPEECH with adjustable speed and voice selection -----
-    const speakBtn = document.getElementById('speakBtn');
-    const pauseBtn = document.getElementById('pauseBtn');
-    const stopBtn = document.getElementById('stopBtn');
-    const speedSelect = document.getElementById('speedSelect');
-    let speechSynth = window.speechSynthesis;
-    let utterance = null;
-    let isPaused = false;
+            // Update UI
+            const card = document.getElementById(`q-card-${qId}`);
+            const feedbackDiv = document.getElementById(`feedback-${qId}`);
+            const explanationDiv = document.getElementById(`explanation-${qId}`);
 
-    function getTextContent() {
-      const container = document.querySelector('.guide-container');
-      const clone = container.cloneNode(true);
-      const quizEl = clone.querySelector('.quiz-section');
-      if (quizEl) quizEl.remove();
-      const audioBar = clone.querySelector('.audio-bar');
-      if (audioBar) audioBar.remove();
-      return clone.textContent.replace(/\s+/g, ' ').trim();
-    }
+            // Highlight selected option
+            const selectedOption = document.getElementById(`q${qId}-opt${optIndex}`);
+            const correctOption = document.getElementById(`q${qId}-opt${correctIndex}`);
 
-    function getBestVoice() {
-      const voices = speechSynth.getVoices();
-      // Prefer a female English voice that sounds natural
-      const preferredVoices = voices.filter(v => 
-        v.lang.startsWith('en') && 
-        (v.name.includes('Female') || v.name.includes('Samantha') || v.name.includes('Karen') || v.name.includes('Moira') || v.name.includes('Susan'))
-      );
-      if (preferredVoices.length > 0) return preferredVoices[0];
-      // Fallback to any English voice
-      const englishVoices = voices.filter(v => v.lang.startsWith('en'));
-      if (englishVoices.length > 0) return englishVoices[0];
-      return voices[0];
-    }
+            if (isCorrect) {
+                selectedOption.classList.add('correct-answer');
+                card.classList.add('answered-correct');
+                feedbackDiv.className = 'feedback-message correct-feedback show';
+                feedbackDiv.textContent = '✅ Correct! Well done.';
+            } else {
+                selectedOption.classList.add('wrong-answer');
+                correctOption.classList.add('correct-answer');
+                card.classList.add('answered-wrong');
+                feedbackDiv.className = 'feedback-message wrong-feedback show';
+                feedbackDiv.textContent = `❌ Incorrect. The correct answer is ${String.fromCharCode(65 + correctIndex)}.`;
+            }
 
-    function startReading() {
-      if (speechSynth.speaking && !isPaused) {
-        speechSynth.cancel();
-      }
-      if (isPaused && utterance) {
-        speechSynth.resume();
-        isPaused = false;
-        updateButtonsForPlaying();
-        return;
-      }
-      const text = getTextContent();
-      utterance = new SpeechSynthesisUtterance(text);
-      const selectedVoice = getBestVoice();
-      if (selectedVoice) {
-        utterance.voice = selectedVoice;
-      }
-      utterance.rate = parseFloat(speedSelect.value);
-      utterance.pitch = 1.0;
-      utterance.volume = 1.0;
+            // Show explanation
+            explanationDiv.classList.add('show');
 
-      utterance.onstart = () => {
-        updateButtonsForPlaying();
-      };
-      utterance.onend = () => {
-        resetButtons();
-      };
-      utterance.onerror = () => {
-        resetButtons();
-      };
-      speechSynth.speak(utterance);
-    }
+            // Disable all radio buttons for this question
+            const radios = document.querySelectorAll(`input[name="q${qId}"]`);
+            radios.forEach(r => r.disabled = true);
 
-    function pauseReading() {
-      if (speechSynth.speaking && !isPaused) {
-        speechSynth.pause();
-        isPaused = true;
-        speakBtn.style.display = 'inline-flex';
-        pauseBtn.style.display = 'none';
-        stopBtn.style.display = 'inline-flex';
-        speakBtn.textContent = '▶️ Resume';
-      }
-    }
+            updateScoreDisplay();
+        }
 
-    function stopReading() {
-      if (speechSynth.speaking || isPaused) {
-        speechSynth.cancel();
-      }
-      resetButtons();
-    }
+        function showAllAnswers() {
+            quizData.forEach(q => {
+                if (userAnswers[q.id] === undefined) {
+                    // Mark as if they answered wrong to reveal correct answer
+                    const correctIndex = q.correct;
+                    const correctOption = document.getElementById(`q${q.id}-opt${correctIndex}`);
+                    correctOption.classList.add('correct-answer');
+                    const explanationDiv = document.getElementById(`explanation-${q.id}`);
+                    explanationDiv.classList.add('show');
+                    const feedbackDiv = document.getElementById(`feedback-${q.id}`);
+                    feedbackDiv.className = 'feedback-message wrong-feedback show';
+                    feedbackDiv.textContent = `ℹ️ Answer revealed: ${String.fromCharCode(65 + correctIndex)} is correct.`;
+                    // Disable radios
+                    const radios = document.querySelectorAll(`input[name="q${q.id}"]`);
+                    radios.forEach(r => r.disabled = true);
+                    // Mark card
+                    const card = document.getElementById(`q-card-${q.id}`);
+                    card.classList.add('answered-wrong');
+                }
+            });
+        }
 
-    function updateButtonsForPlaying() {
-      isPaused = false;
-      speakBtn.style.display = 'none';
-      pauseBtn.style.display = 'inline-flex';
-      stopBtn.style.display = 'inline-flex';
-      pauseBtn.textContent = '⏸️ Pause';
-    }
+        function resetQuiz() {
+            userAnswers = {};
+            score = 0;
+            buildQuiz();
+            updateScoreDisplay();
+        }
 
-    function resetButtons() {
-      isPaused = false;
-      speakBtn.style.display = 'inline-flex';
-      pauseBtn.style.display = 'none';
-      stopBtn.style.display = 'none';
-      speakBtn.textContent = '▶️ Read Aloud';
-      utterance = null;
-    }
+        function updateScoreDisplay() {
+            const answeredCount = Object.keys(userAnswers).length;
+            document.getElementById('score-display').textContent = `${score}/${answeredCount}${answeredCount < 30 ? ' (of ' + answeredCount + ' answered)' : ''}`;
+            if (answeredCount === 30) {
+                const pct = Math.round((score / 30) * 100);
+                document.getElementById('score-display').textContent = `${score}/30 (${pct}%)`;
+            }
+        }
 
-    // Load voices (they may load async)
-    speechSynth.onvoiceschanged = () => {
-      getBestVoice();
-    };
+        // Initialize quiz on page load
+        document.addEventListener('DOMContentLoaded', buildQuiz);
+    </script>
 
-    speakBtn.addEventListener('click', startReading);
-    pauseBtn.addEventListener('click', pauseReading);
-    stopBtn.addEventListener('click', stopReading);
-
-    // Initial button states
-    pauseBtn.style.display = 'none';
-    stopBtn.style.display = 'none';
-  })();
-</script>
 </body>
 </html>
